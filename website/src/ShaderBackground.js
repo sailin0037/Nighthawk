@@ -1,23 +1,10 @@
 import * as THREE from 'three';
 
-const FRAME_INTERVAL = 1000 / 30;
-const PIXEL_BUDGET = 640_000;
-
 export class ShaderBackground {
-  constructor(canvas, motion) {
+  constructor(canvas) {
     this.canvas = canvas;
-    this.motion = motion;
-    this.renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: 'low-power',
-    });
-    this.frame = null;
-    this.startedAt = performance.now();
-    this.lastRender = 0;
-    this.animate = this.animate.bind(this);
-    this.syncAnimation = this.syncAnimation.bind(this);
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(1); // Capped at 1 for massive performance boost during scrolling
     
     this.scene = new THREE.Scene();
     this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -164,49 +151,38 @@ export class ShaderBackground {
     this.scene.add(mesh);
 
     this.resize();
-    window.addEventListener('resize', () => this.resize());
-    window.addEventListener('pointermove', (event) => this.onPointerMove(event), { passive: true });
-    document.addEventListener('visibilitychange', this.syncAnimation);
-    motion.addEventListener('change', this.syncAnimation);
-    canvas.addEventListener('webglcontextlost', this.syncAnimation);
-    canvas.addEventListener('webglcontextrestored', this.syncAnimation);
-    this.syncAnimation();
+    window.addEventListener('resize', this.resize.bind(this));
+    window.addEventListener('mousemove', this.onMouseMove.bind(this));
+    // Touch support for mobile
+    window.addEventListener('touchstart', this.onTouch.bind(this), { passive: true });
+    window.addEventListener('touchmove', this.onTouch.bind(this), { passive: true });
+
+    this.clock = new THREE.Clock();
+    this.animate();
   }
 
   resize() {
-    const viewportWidth = Math.max(1, this.canvas.clientWidth);
-    const viewportHeight = Math.max(1, this.canvas.clientHeight);
-    const scale = Math.min(1, Math.sqrt(PIXEL_BUDGET / (viewportWidth * viewportHeight)));
-    const width = Math.max(1, Math.floor(viewportWidth * scale));
-    const height = Math.max(1, Math.floor(viewportHeight * scale));
-    this.renderer.setSize(width, height, false);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    this.renderer.setSize(width, height);
     this.uniforms.u_resolution.value.set(width, height);
   }
 
-  onPointerMove(event) {
-    this.uniforms.u_mouse.value.x = event.clientX / window.innerWidth;
-    this.uniforms.u_mouse.value.y = 1.0 - (event.clientY / window.innerHeight);
+  onMouseMove(e) {
+    this.uniforms.u_mouse.value.x = e.clientX / window.innerWidth;
+    this.uniforms.u_mouse.value.y = 1.0 - (e.clientY / window.innerHeight);
   }
 
-  syncAnimation() {
-    const active = this.motion.matches && !document.hidden && !this.renderer.getContext().isContextLost();
-    this.canvas.toggleAttribute('data-rendering', active);
-    if (active && this.frame === null) {
-      this.frame = requestAnimationFrame(this.animate);
-    }
-    if (!active && this.frame !== null) {
-      cancelAnimationFrame(this.frame);
-      this.frame = null;
+  onTouch(e) {
+    if (e.touches.length > 0) {
+      this.uniforms.u_mouse.value.x = e.touches[0].clientX / window.innerWidth;
+      this.uniforms.u_mouse.value.y = 1.0 - (e.touches[0].clientY / window.innerHeight);
     }
   }
 
-  animate(now) {
-    this.frame = requestAnimationFrame(this.animate);
-    const elapsed = now - this.lastRender;
-    if (elapsed < FRAME_INTERVAL) return;
-
-    this.lastRender = now - (elapsed % FRAME_INTERVAL);
-    const t = (now - this.startedAt) / 1000;
+  animate() {
+    requestAnimationFrame(this.animate.bind(this));
+    const t = this.clock.getElapsedTime();
     this.uniforms.u_time.value = t;
 
     // ── 3D Cinematic camera drift — slow autonomous parallax ──

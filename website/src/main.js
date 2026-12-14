@@ -1,27 +1,12 @@
 import './style.css';
 import './backgrounds.css';
 
-function enableDesktopBackground(canvas) {
-  const motion = window.matchMedia('(min-width: 769px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  async function loadShader() {
-    if (!motion.matches) return;
-    motion.removeEventListener('change', loadShader);
-    try {
-      const { ShaderBackground } = await import('./ShaderBackground.js');
-      new ShaderBackground(canvas, motion);
-    } catch {
-      canvas.removeAttribute('data-rendering');
-    }
-  }
-
-  motion.addEventListener('change', loadShader);
-  loadShader();
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.querySelector('#webgl-canvas');
   if (canvas) {
-    window.addEventListener('load', () => enableDesktopBackground(canvas), { once: true });
+    import('./ShaderBackground.js').then(({ ShaderBackground }) => {
+      new ShaderBackground(canvas);
+    });
   }
 
   const cursor = document.querySelector('.custom-cursor');
