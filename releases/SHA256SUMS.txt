@@ -1,0 +1,2 @@
+620a5c93d89a236c73fda9307a511e3339a8ef8141c2151c2cc37809b91f5da7  Nighthawk-Setup.exe
+2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84  Nighthawk-Windows-Portable.zip
