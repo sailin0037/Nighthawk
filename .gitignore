@@ -31,3 +31,10 @@ public/downloads/
 downloads/
 *.zip
 *.exe
+
+# Native build and packaging output
+/app/build*/
+/app/vcpkg_installed/
+/app/CMakeUserPresets.json
+*.pdb
+*.dmp

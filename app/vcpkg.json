@@ -1,0 +1,9 @@
+{
+  "name": "nighthawk-pdf",
+  "version": "1.5.0",
+  "dependencies": [
+    "libmupdf",
+    "nlohmann-json"
+  ],
+  "builtin-baseline": "04a9d8e5212d01ee1dd9478eadd9caade4f8b0d4"
+}

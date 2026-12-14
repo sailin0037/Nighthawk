@@ -1,33 +1,12 @@
 {
-  "name": "website",
-  "version": "0.0.0",
+  "name": "nighthawk",
   "private": true,
-  "type": "module",
+  "workspaces": [
+    "website"
+  ],
   "scripts": {
-    "dev": "vite",
-    "optimize-images": "node scripts/optimize-images.cjs",
-    "prerender": "node scripts/prerender.cjs",
-    "sitemap": "node scripts/generate-sitemap.cjs",
-    "build": "node scripts/optimize-images.cjs && node scripts/prerender.cjs && node scripts/generate-sitemap.cjs && vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "sharp": "^0.35.4",
-    "svgo": "^4.1.0",
-    "vercel": "^59.15.1",
-    "vite": "^8.2.2",
-    "vite-plugin-compression": "*",
-    "vite-plugin-image-optimizer": "*"
-  },
-  "dependencies": {
-    "googleapis": "^178.1.1",
-    "three": "^0.185.1"
-  },
-  "browserslist": [
-    "Chrome >= 80",
-    "Firefox >= 80",
-    "Safari >= 13",
-    "iOS >= 13",
-    "Edge >= 80"
-  ]
+    "dev": "npm run dev --workspace website",
+    "build": "npm run build --workspace website",
+    "preview": "npm run preview --workspace website"
+  }
 }

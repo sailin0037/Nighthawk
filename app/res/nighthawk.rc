@@ -1,0 +1,36 @@
+// nighthawk.rc — Resource script for Nighthawk PDF Reader
+// Embeds: version info, icon, manifest
+#include <winresrc.h>
+
+// ── App Icon ──────────────────────────────────────────────────────────────────
+IDI_APPICON  ICON  "nighthawk.ico"
+
+// ── Version Info ──────────────────────────────────────────────────────────────
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION    1,5,0,0
+PRODUCTVERSION 1,5,0,0
+FILEFLAGSMASK  0x3fL
+FILEFLAGS      0x0L
+FILEOS         VOS_NT_WINDOWS32
+FILETYPE       VFT_APP
+FILESUBTYPE    0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "Nighthawk PDF Reader"
+            VALUE "FileDescription",  "Nighthawk PDF Reader \x2014 Lightweight Night Mode PDF Reader"
+            VALUE "FileVersion",      "1.5.0.0"
+            VALUE "InternalName",     "Nighthawk"
+            VALUE "LegalCopyright",   "\x00a9 2026 Nighthawk PDF Reader"
+            VALUE "OriginalFilename", "Nighthawk.exe"
+            VALUE "ProductName",      "Nighthawk PDF Reader"
+            VALUE "ProductVersion",   "1.5.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
