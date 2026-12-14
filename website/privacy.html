@@ -1,94 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maximum Privacy  - Nighthawk PDF Reader</title>
-    <meta name="description" content="Nighthawk PDF Reader operates 100% offline. No cloud uploads, no telemetry. Your documents stay on your PC." />
-    <link rel="icon" type="image/jpeg" href="/nighthawk-logo.jpg" />
-    <link rel="apple-touch-icon" href="/nighthawk-logo.jpg" />
-      <!-- Open Graph & Canonical -->
-    <link rel="canonical" href="https://www.nighthawkpdfreader.app/privacy.html" />
-    <meta property="og:title" content="Nighthawk PDF Reader" />
-    <meta property="og:description" content="The ultimate lightweight, blazing fast PDF reader for Windows." />
-    <meta property="og:image" content="https://www.nighthawkpdfreader.app/nighthawk-logo.jpg" />
-    <meta property="og:url" content="https://www.nighthawkpdfreader.app/privacy.html" />
+    <title>Offline PDF Reading &amp; Privacy | Nighthawk</title>
+    <meta name="description" content="Nighthawk PDF Reader opens, renders, and annotates PDFs locally on Windows. Learn how offline reading works and what the app does with your files." />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/privacy" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nighthawk PDF Reader" />
+    <meta property="og:title" content="Offline PDF Reading &amp; Privacy | Nighthawk" />
+    <meta property="og:description" content="Nighthawk PDF Reader opens, renders, and annotates PDFs locally on Windows. Learn how offline reading works and what the app does with your files." />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/privacy" />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <meta property="og:image:alt" content="Nighthawk PDF Reader for Windows" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/nighthawk.jpg" as="image">
+    <meta name="twitter:title" content="Offline PDF Reading &amp; Privacy | Nighthawk" />
+    <meta name="twitter:description" content="Nighthawk PDF Reader opens, renders, and annotates PDFs locally on Windows. Learn how offline reading works and what the app does with your files." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <meta name="theme-color" content="#0a0a0c" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="apple-touch-icon" href="/logo.webp" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.nighthawkpdfreader.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Read and annotate PDFs offline",
+          "item": "https://www.nighthawkpdfreader.app/privacy"
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <canvas id="webgl-canvas"></canvas>
     <div class="site-wrapper">
       <header class="header">
         <a href="/" class="logo">Nighthawk</a>
-        <nav class="main-nav">
-          <a href="/performance.html">Performance</a>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/dark-mode.html">Dark Mode</a>
-          <a href="/annotations.html">Annotations</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="/benchmarks">Benchmarks</a>
+          <a href="/dark-mode">Dark Mode</a>
+          <a href="/annotations">Annotations</a>
+          <a href="/security">Security</a>
+          <a href="/release-1-5">What's New</a>
         </nav>
         <div class="header-actions">
-          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download App &rsaquo;</a>
+          <a href="/download" class="btn btn-white">Download</a>
         </div>
       </header>
-
-      <main>
-        <section class="hero-cinematic">
-          <div class="hero-left">
-            <h1>Absolute<br/>Zero<br/>Telemetry</h1>
-          </div>
-          <div class="hero-center">
-            <img src="/nighthawk.jpg" alt="Nighthawk Stealth Jet" class="floating-asset" width="800" height="600" fetchpriority="high" />
-          </div>
-          <div class="hero-right">
-            <p>Your documents are yours. We do not upload your PDFs to the cloud. Everything is processed locally on your hardware. True offline privacy by default.</p>
-          </div>
-        </section>
-      
-        
-    
-      
-        
-
-      <article class="prose seo-content">
-          <h2>Zero Telemetry. No Cloud Uploads. Complete Privacy.</h2>
-          <p>In modern digital environments, user data is constantly monetized and uploaded to cloud servers. Most PDF readers have transitioned into "cloud services," tracking when you open a document, how long you read it, and which features you use. Nighthawk PDF Reader is engineered with a completely different philosophy.</p>
-          
-          <h3>The Air-Gapped Guarantee</h3>
-          <p>Nighthawk remains strictly offline. It respects your privacy, meaning what happens on your PC stays on your PC. There are no background sync processes, no mandatory accounts, and no hidden data harvesting. The application does not even contain the network socket libraries required to transmit telemetry data.</p>
-          
-          <h3>Why Your Data Matters</h3>
-          <p>When handling massive documents—ranging from complex architectural blueprints to thousands of pages of legal discovery or sensitive patient records—the bottleneck in security is often the software viewing it. By processing everything locally, Nighthawk ensures compliance with HIPAA, GDPR, and stringent corporate confidentiality policies.</p>
-          
-          <div style="background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; padding: 1.5rem; margin: 2rem 0;">
-            <h4 style="margin-top: 0; color: #10b981;">Looking for Advanced Protection?</h4>
-            <p style="margin-bottom: 0;">For users handling highly sensitive files, Nighthawk features an encrypted <a href="/security.html" style="color: #10b981; text-decoration: underline;">Biometric Secure Vault</a> integrated directly with Windows Hello, allowing you to lock documents behind your fingerprint or Face ID.</p>
-          </div>
+      <main class="document-article">
+        <article>
+          <h1>Read and annotate PDFs offline</h1>
+<p class="document-lead">Nighthawk opens and renders PDFs on your Windows PC. You can review a document and make annotations without an account or an internet connection.</p>
+          <h2>Keep document processing on your PC</h2>
+          <p>Open a local copy of the file in Nighthawk. The app reads and renders that copy and saves your markups locally. If you open a file from a folder synced by another app, that app's sync settings still apply.</p>
+          <h2>Review how it works</h2>
+          <p>The Windows source is available in the <a href="https://github.com/sailin0037/Nighthawk/tree/main/app">GitHub repository</a>. See the <a href="/security">download verification page</a> before installing, or read the <a href="/is-it-safe-to-upload-pdfs">guide to reviewing PDFs without uploading them</a>.</p>
         </article>
       </main>
-    <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
-        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
-          <div class="seo-footer-links" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
-            <strong style="color: #fff; opacity: 1;">Popular Searches</strong>
-            <a href="/offline-pdf-reader.html" style="color: inherit; text-decoration: none;">Offline PDF Reader</a>
-            <a href="/windows-10-pdf-reader.html" style="color: inherit; text-decoration: none;">Windows 10 PDF Reader</a>
-            <a href="/windows-11-pdf-reader.html" style="color: inherit; text-decoration: none;">Windows 11 PDF Reader</a>
-            <a href="/best-free-pdf-reader.html" style="color: inherit; text-decoration: none;">Best Free PDF Reader</a>
-            <a href="/fastest-pdf-reader.html" style="color: inherit; text-decoration: none;">Fastest PDF Reader</a>
-            <a href="/adobe-acrobat-alternative.html" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+      <footer class="site-footer">
+        <nav aria-label="Footer">
+          <div>
+            <strong>Product</strong>
+            <a href="/download">Download for Windows</a>
+            <a href="/release-1-5">Release notes</a>
+            <a href="/dark-mode">Dark modes</a>
+            <a href="/annotations">Annotations</a>
           </div>
-          <div class="seo-footer-links" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
-            <strong style="color: #fff; opacity: 1;">Guides & Resources</strong>
-            <a href="/science-of-dark-mode-reading.html" style="color: inherit; text-decoration: none;">Science of Dark Mode</a>
-            <a href="/is-it-safe-to-upload-pdfs.html" style="color: inherit; text-decoration: none;">Is it Safe to Upload PDFs?</a>
-            <a href="/best-open-source-pdf-tools.html" style="color: inherit; text-decoration: none;">Best Open Source PDF Tools</a>
-            <a href="/how-to-fix-pdf-scrolling-lag.html" style="color: inherit; text-decoration: none;">How to Fix PDF Scrolling Lag</a>
+          <div>
+            <strong>Guides and comparisons</strong>
+            <a href="/benchmarks">Benchmarks</a>
+            <a href="/how-to-fix-pdf-scrolling-lag">PDF scrolling guide</a>
+            <a href="/adobe-acrobat-alternative">Nighthawk vs. Acrobat</a>
+            <a href="/sumatra-pdf-alternative-with-dark-mode">Nighthawk vs. SumatraPDF</a>
           </div>
-        </div>
-        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
+          <div>
+            <strong>Trust and source</strong>
+            <a href="/security">Security and checksums</a>
+            <a href="/privacy">Privacy</a>
+            <a href="https://github.com/sailin0037/Nighthawk">GitHub repository</a>
+          </div>
+        </nav>
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
-

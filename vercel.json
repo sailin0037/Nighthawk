@@ -1,13 +1,90 @@
 {
-  "headers": [
+  "cleanUrls": true,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "x-robots-tag",
-          "value": "index, follow"
-        }
-      ]
+      "source": "/windows-10-pdf-reader",
+      "destination": "/download",
+      "permanent": true
+    },
+    {
+      "source": "/windows-11-pdf-reader",
+      "destination": "/download",
+      "permanent": true
+    },
+    {
+      "source": "/fastest-pdf-reader",
+      "destination": "/benchmarks",
+      "permanent": true
+    },
+    {
+      "source": "/fastest-pdf-reader-for-low-end-pc",
+      "destination": "/benchmarks",
+      "permanent": true
+    },
+    {
+      "source": "/performance",
+      "destination": "/benchmarks",
+      "permanent": true
+    },
+    {
+      "source": "/why-does-adobe-acrobat-use-so-much-ram",
+      "destination": "/benchmarks",
+      "permanent": true
+    },
+    {
+      "source": "/foxit-reader-free-alternative",
+      "destination": "/benchmarks",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-reader-for-research-papers-and-students",
+      "destination": "/annotations",
+      "permanent": true
+    },
+    {
+      "source": "/adobe-acrobat-free-alternative-no-subscription",
+      "destination": "/adobe-acrobat-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/offline-pdf-reader",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/offline-pdf-reader-local-first",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-reader-with-biometric-vault",
+      "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/best-free-pdf-reader",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-reader-without-ads-or-popups",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-reader-with-biological-dark-mode",
+      "destination": "/dark-mode",
+      "permanent": true
+    },
+    {
+      "source": "/science-of-dark-mode-reading",
+      "destination": "/dark-mode",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-fix-pdf-rendering-lag",
+      "destination": "/how-to-fix-pdf-scrolling-lag",
+      "permanent": true
     }
   ],
   "buildCommand": "npm run build",

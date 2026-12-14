@@ -3,12 +3,12 @@
     {
       "name": "download-pdf-reader",
       "description": "Download Nighthawk PDF Reader for Windows with hardware-accelerated dark mode.",
-      "url": "https://nighthawkpdfreader.app/download.html"
+      "url": "https://www.nighthawkpdfreader.app/download"
     },
     {
       "name": "nighthawk-documentation",
       "description": "Query comprehensive product overview, shader documentation, and LLM text guides.",
-      "url": "https://nighthawkpdfreader.app/llms.txt"
+      "url": "https://www.nighthawkpdfreader.app/llms.txt"
     }
   ]
 }
