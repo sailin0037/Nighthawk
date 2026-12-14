@@ -20,7 +20,6 @@
     "vite-plugin-image-optimizer": "*"
   },
   "dependencies": {
-    "googleapis": "^178.1.1",
     "three": "^0.185.1"
   },
   "browserslist": [

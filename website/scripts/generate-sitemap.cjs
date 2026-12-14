@@ -53,9 +53,7 @@ xml += `</urlset>
 `;
 
 const publicPath = path.join(__dirname, '..', 'public', 'sitemap.xml');
-const rootPath = path.join(__dirname, '..', 'sitemap.xml');
 
 fs.writeFileSync(publicPath, xml);
-fs.writeFileSync(rootPath, xml);
 
 console.log(`✅ Sitemap dynamically generated with ${corePages.length + seoPages.length} URLs (${seoPages.length} Programmatic SEO pages synced).`);
