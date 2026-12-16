@@ -38,6 +38,13 @@ const REDIRECTS = {
   "/how-to-fix-pdf-rendering-lag.html": "/how-to-fix-pdf-scrolling-lag"
 };
 
+const AI_DISCOVERY_LINKS = [
+  '</llms.txt>; rel="alternate"; type="text/plain"',
+  '</llms-full.txt>; rel="alternate"; type="text/plain"',
+  '</index.md>; rel="alternate"; type="text/markdown"',
+  '</sitemap.xml>; rel="sitemap"; type="application/xml"'
+].join(", ");
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -67,23 +74,51 @@ export default {
       return Response.redirect(`https://www.nighthawkpdfreader.app${url.pathname.slice(0, -5)}${url.search}`, 301);
     }
 
-    // 3. Markdown negotiation for AI crawlers/agents
+    // 3. Direct AI markdown/text endpoints & Accept: text/markdown negotiation
     const accept = (request.headers.get("accept") || "").toLowerCase();
-    if (accept.includes("text/markdown") && (url.pathname === "/" || url.pathname === "/llms.txt" || url.pathname === "/index.md")) {
-      const mdAsset = await env.ASSETS.fetch(new URL("/llms.txt", request.url));
+    const mdIdx = accept.indexOf("text/markdown");
+    const htmlIdx = accept.indexOf("text/html");
+    const wantsMarkdown = mdIdx !== -1 && (htmlIdx === -1 || mdIdx < htmlIdx);
+
+    let targetMdPath = null;
+    if (url.pathname === "/llms.txt") targetMdPath = "/llms.txt";
+    else if (url.pathname === "/llms-full.txt") targetMdPath = "/llms-full.txt";
+    else if (url.pathname === "/index.md") targetMdPath = "/index.md";
+    else if (url.pathname === "/BENCHMARKS.md") targetMdPath = "/BENCHMARKS.md";
+    else if (wantsMarkdown && url.pathname === "/") targetMdPath = "/llms.txt";
+    else if (wantsMarkdown && url.pathname === "/benchmarks") targetMdPath = "/BENCHMARKS.md";
+    else if (wantsMarkdown) targetMdPath = "/llms-full.txt";
+
+    if (targetMdPath) {
+      const mdAsset = await env.ASSETS.fetch(new URL(targetMdPath, request.url));
       if (mdAsset && mdAsset.ok) {
+        const isTxt = targetMdPath.endsWith(".txt") && !wantsMarkdown;
         return new Response(mdAsset.body, {
           status: 200,
           headers: {
-            "Content-Type": "text/markdown; charset=utf-8",
+            "Content-Type": isTxt ? "text/plain; charset=utf-8" : "text/markdown; charset=utf-8",
             "Vary": "Accept",
-            "Access-Control-Allow-Origin": "*"
+            "X-Robots-Tag": "all",
+            "Access-Control-Allow-Origin": "*",
+            "Link": AI_DISCOVERY_LINKS
           }
         });
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    const contentType = assetResponse.headers.get("Content-Type") || "";
+    if (contentType.includes("text/html")) {
+      const headers = new Headers(assetResponse.headers);
+      headers.set("Vary", "Accept");
+      headers.set("Link", AI_DISCOVERY_LINKS);
+      return new Response(assetResponse.body, {
+        status: assetResponse.status,
+        statusText: assetResponse.statusText,
+        headers
+      });
+    }
+
+    return assetResponse;
   }
 };
-

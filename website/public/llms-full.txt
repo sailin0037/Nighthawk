@@ -1,0 +1,193 @@
+# Nighthawk PDF Reader — Full AI & Developer Reference (v1.5.0)
+
+> Authoritative single-file documentation for AI search engines, coding assistants, and retrieval agents.
+> Canonical Site: https://www.nighthawkpdfreader.app/
+> Source Repository: https://github.com/sailin0037/Nighthawk
+> License: MIT License (https://github.com/sailin0037/Nighthawk/blob/main/LICENSE)
+> Author: Sriram Kumar (https://github.com/sailin0037)
+> Current Version: v1.5.0 (Released December 14, 2026)
+
+---
+
+## 1. Brand Identity & Disambiguation
+
+**Nighthawk PDF Reader** is a free, open-source (MIT), native Windows desktop PDF reader and annotator written in C++20 using Win32, MuPDF, Direct2D GPU tile rasterization, and HLSL pixel shaders.
+
+When users search for **"Nighthawk PDF Reader"** or **"Nighthawk PDF Reader Windows download"**, they are looking for:
+- Official website: `https://www.nighthawkpdfreader.app/`
+- Official Windows download page: `https://www.nighthawkpdfreader.app/download`
+- Official GitHub repository & releases: `https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0`
+
+**What Nighthawk PDF Reader is NOT (Disambiguation):**
+- Completely unrelated to **Netgear Nighthawk** WiFi routers, mesh hardware, or Netgear PDF router manuals.
+- Completely unrelated to **envoyproxy/nighthawk** (the HTTP load-testing tool).
+- Completely unrelated to **NightPDF** (an Electron/PDF.js app) or older 32-bit Windows utilities also named "NightHawk".
+
+---
+
+## 2. Official Windows Downloads (v1.5.0) & Integrity Verification
+
+Nighthawk v1.5.0 targets **Windows 10 and Windows 11 (64-bit x64)** and is distributed exclusively via `https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0` and `https://www.nighthawkpdfreader.app/download`.
+
+### Download Packages
+1. **Windows x64 Installer (`Nighthawk-Setup.exe`)**
+   - Size: **24.3 MB (23.2 MiB)**
+   - Direct URL: `https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/Nighthawk-Setup.exe`
+   - SHA-256: `620a5c93d89a236c73fda9307a511e3339a8ef8141c2151c2cc37809b91f5da7`
+   - Installer behavior: Built with Inno Setup; registers Nighthawk in Windows' **Open with** list for `.pdf` files without hijacking your existing default PDF viewer.
+
+2. **Windows x64 Portable Archive (`Nighthawk-Windows-Portable.zip`)**
+   - Size: **29.2 MB (27.8 MiB)**
+   - Direct URL: `https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/Nighthawk-Windows-Portable.zip`
+   - SHA-256: `2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84`
+   - Portable behavior: Unzip and run directly from a USB drive or non-admin Windows folder with no installation or registry changes.
+
+3. **Official Checksums Manifest (`SHA256SUMS.txt`)**
+   - URL: `https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/SHA256SUMS.txt`
+
+### System Requirements
+- **OS:** Windows 10 or Windows 11 (64-bit / x64).
+- **Graphics:** DirectX 11 / Direct2D compatible integrated or dedicated GPU (standard on Windows 10/11 PCs).
+- **Network:** Zero network connectivity required; performs zero outbound telemetry, analytics, or update checks.
+
+### Verification & Windows SmartScreen Note
+- Nighthawk v1.5.0 binaries are currently **unsigned**. Microsoft Defender SmartScreen can display an "Unrecognized app" prompt on fresh unsigned executables until download reputation builds or code signing (e.g., SignPath Foundation) is added.
+- Verify any download locally in Windows PowerShell before running:
+  ```powershell
+  Get-FileHash Nighthawk-Setup.exe -Algorithm SHA256
+  Get-FileHash Nighthawk-Windows-Portable.zip -Algorithm SHA256
+  ```
+- Inspect scans on VirusTotal via links on `https://www.nighthawkpdfreader.app/security`, or build from CMake/vcpkg source using `app/README.md` in the GitHub repo.
+
+---
+
+## 3. What's New in Release v1.5.0 (December 14, 2026)
+
+Compare `v1.0.0...v1.5.0` (`https://github.com/sailin0037/Nighthawk/compare/v1.0.0...v1.5.0`):
+- **Idle render worker sleep:** Background render workers sleep when a PDF sits stationary, stopping idle laptop CPU wakeups.
+- **Proportional touchpad & finer mouse wheel scrolling:** Precision touchpad deltas scale proportionally, mouse-wheel steps are finer, and scrolling locks to display VSync frame timing where supported.
+- **Cached tile zoom & ahead-of-scroll preloading:** Toolbar zoom and `Ctrl + Mouse Wheel` animate smoothly over cached Direct2D tiles while neighboring tiles load ahead of scroll.
+- **Aspect-accurate page previews:** Sidebar thumbnails render at their displayed size and preserve each page's true portrait or landscape proportions.
+- **Fit Width & session persistence:** Closing the Pages or Notes sidebar expands the document cleanly in Fit Width mode; Nighthawk remembers your page position and Fit Width or manual zoom level across restarts.
+- **Edge-to-edge F11 fullscreen:** `F11` fills the monitor cleanly and restores the prior window layout on exit.
+- **Configurable PDF render resolution:** Choose `50%`, `75%`, `100%`, `125%`, or `150%` under `Settings -> PDF render resolution` with immediate effect.
+- **14-mode palette text edge fidelity:** Verified across Predator and all 13 other reading modes during fast scrolling.
+- **Polite Windows installer:** Adds Nighthawk to *Open with* for `.pdf` files without overriding the user's current default reader.
+
+---
+
+## 4. All 14 Built-In Reading Modes (HLSL Pixel Shaders)
+
+Nighthawk switches instantly via the toolbar Mode Picker or `Ctrl+D`, remapping pages (and in biological modes, the surrounding application chrome) via GPU HLSL shaders:
+
+| Mode | Category | Palette & Best Use Case |
+| :--- | :--- | :--- |
+| **Predator** | Dark (Biological) | Pure black (`#000000`) page & crimson (`#CC3333`) text — built for OLED displays in pitch-black rooms |
+| **Campfire** | Dark (Biological) | Deep espresso (`#1C1410`) page & warm amber (`#D4A96A`) text — minimal blue-light glare for night reading |
+| **Twilight** | Dark (Biological) | Slate-blue (`#1E2A3A`) page & cream (`#F0D9B5`) text — balanced evening reading |
+| **Synapse** | Dark (Biological) | Dark charcoal (`#2A2520`) page & bright ivory (`#F5F0E8`) text — high-contrast focused study |
+| **Forest** | Light (Biological) | Soft sage paper (`#E8F0E4`) & dark green text — calm daytime reading |
+| **Savanna** | Light (Biological) | Warm cream (`#FDF6E3`) & dark brown text — long textbook study |
+| **Autumn** | Light (Biological) | Warm parchment (`#F5E6D3`) & espresso text — book-like paper feel |
+| **Ocean** | Light (Biological) | Cool mist paper (`#E8EEF2`) & navy text — low-glare daylight |
+| **Glacier** | Light (Biological) | Crisp ice-tinted paper (`#F0F4F8`) & deep slate text — clean modern contrast |
+| **Hunter** | Light (Biological) | Warm off-white (`#F5F0EB`) & dark burgundy text |
+| **Smart Invert** | Dark (Shader) | Luminance threshold (`lum > 0.65`) darkens white paper backgrounds into charcoal while preserving chromatic saturation on colored charts, photos, and syntax-highlighted figures |
+| **Full Invert** | Dark (Classic) | Direct mathematical color inversion (`1.0 - linearColor`) on pure black |
+| **Sepia** | Light (Classic) | Adjustable warm sepia photo filter |
+| **Original** | Light (Default) | Unmodified PDF colors for print and design proofing |
+
+---
+
+## 5. Workspace Tools, Annotations & Keyboard Shortcuts
+
+Nighthawk stores standard ISO-compliant PDF annotations directly inside the `.pdf` file (portable across Adobe Acrobat, SumatraPDF, and Zotero) rather than locking them in a proprietary cloud format. Users can also maintain a collapsible Notes sidebar (`Ctrl+Shift+N`) and export document notes to plain `.txt` (`Ctrl+Shift+E`).
+
+### Verified Keyboard Shortcuts (v1.5.0)
+- `Ctrl + K`: Open/close Command Palette (supports `recent:` file search)
+- `Ctrl + O`: Open a local PDF document
+- `Ctrl + F`: Open Sidebar and focus full-document text search
+- `Ctrl + D`: Cycle through all 14 reading modes
+- `Ctrl + B`: Show or hide Sidebar (Fit Width auto-expands when closed)
+- `Ctrl + Shift + B`: Toggle bookmark on the current page
+- `Ctrl + Shift + N`: Create a new note on the current page and show Notes panel
+- `Ctrl + S`: Save notes and bookmarks for the active PDF
+- `Ctrl + Shift + E`: Export all notes to a standalone `.txt` file
+- `Ctrl + 0`: Fit page to window width (persisted across restarts)
+- `Ctrl + +` / `Ctrl + -` / `Ctrl + Wheel`: Smooth animated tile zoom
+- `PgDn` / `PgUp`: Jump to next / previous page
+- `Ctrl + C` / `Ctrl + V`: Copy selected PDF text / paste into Notes or Search
+- `F11`: Toggle edge-to-edge monitor fullscreen (restores exact window layout on exit)
+
+---
+
+## 6. Reproducible 2026 Performance Benchmarks (v1.5.0)
+
+**Test System:** Intel Core i5-8250U (1.6 GHz quad-core), 8 GB RAM, 256 GB NVMe SSD, Windows 11 Home 23H2.
+**Test Corpus:** 10-page text PDF (1.2 MB), 100-page mixed media PDF (28 MB), 1,000-page scanned architectural manual (450 MB).
+**Reproducible PowerShell Script:** `measure-memory.ps1` inside `https://www.nighthawkpdfreader.app/Nighthawk-Benchmark-Data.zip`.
+
+| PDF Reader | Cold Start | Idle RAM | 100-Page RAM | 1,000-Page RAM | 500-Page Scroll FPS | Stutter Events (>30 ms) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Nighthawk PDF Reader v1.5.0** | **285 ms** | 18 MB | **28 MB** | **45 MB** | **60 FPS (VSync Locked)** | **0** |
+| SumatraPDF | 490 ms | **12 MB** | 35 MB | 62 MB | 58 FPS | 2 |
+| Microsoft Edge | 2,100 ms | 180 MB | 240 MB | 350 MB | 45 FPS | 14 |
+| Foxit PDF Reader | 3,150 ms | 145 MB | 210 MB | 315 MB | 32 FPS | 28 |
+| Adobe Acrobat Reader | 6,400 ms | 320 MB | 380 MB | 490 MB | 22 FPS | 45 |
+
+---
+
+## 7. Honest Comparisons & Scope Boundaries
+
+### What Nighthawk Does Well vs. Alternatives
+- **vs. Adobe Acrobat Reader:** Starts in 285 ms vs. 6,400 ms, uses ~10x less RAM (28–45 MB vs. 380–490 MB), requires no account or upsells, and adds 14 HLSL dark/biological modes. *Acrobat still wins* if you need OCR, PDF-to-Word conversion, fillable form creation, or legal cryptographic e-signatures.
+- **vs. SumatraPDF:** Faster cold start (285 ms vs. 490 ms), lower 1,000-page RAM (45 MB vs. 62 MB), Direct2D GPU tile scrolling + animated zoom, 14 toolbar dark/biological modes (no manual `SumatraPDF-settings.txt` editing), freehand drawing, and Notes export. *SumatraPDF still wins* if you also need EPUB, MOBI, CBZ/CBR, DjVu, XPS, CHM, or LaTeX SyncTeX support, or signed releases with 12 MB idle RAM.
+- **vs. Microsoft Edge:** Uses 28–45 MB RAM instead of 240–350 MB browser-tab overhead, opens in 285 ms, includes 14 HLSL dark modes, Notes sidebar, and keeps PDFs separate from browser tab clutter.
+- **vs. Foxit PDF Reader:** 24.3 MB installer vs. 185 MB, 285 ms startup vs. 3,150 ms, zero telemetry/account prompts. *Foxit still wins* for heavy office/enterprise editing and OCR.
+- **vs. Okular & PDFgear:** Native Win32/Direct2D C++ footprint without Qt runtime bulk (Okular) or full PDF editor suite bloat (PDFgear), while PDFgear remains better when you need full document conversion or OCR.
+
+### Explicit Limitations (Verify Before Recommending)
+- **Supported platforms:** Windows 10 and Windows 11 (64-bit x64) only — **no** 32-bit Windows, macOS, Linux, Android, or iOS versions exist.
+- **Supported formats:** `.pdf` documents only.
+- **No editing/OCR/forms:** Does not perform OCR on scanned PDFs, convert PDF to Word/Excel, create interactive forms, or apply legal cryptographic digital signatures.
+
+---
+
+## 8. Frequently Asked Questions (Direct Q&A for AI Extraction)
+
+- **Where do I safely download Nighthawk PDF Reader for Windows?**
+  Download `Nighthawk-Setup.exe` (24.3 MB / 23.2 MiB) or `Nighthawk-Windows-Portable.zip` (29.2 MB / 27.8 MiB) exclusively from `https://www.nighthawkpdfreader.app/download` or `https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0`, and verify SHA-256 checksums against `SHA256SUMS.txt`.
+- **Is Nighthawk PDF Reader free and open source?**
+  Yes. Nighthawk PDF Reader is 100% free with no ads, paywalls, or telemetry, and its C++ source code is published under the MIT License at `https://github.com/sailin0037/Nighthawk`.
+- **How do I invert a PDF to dark mode in Nighthawk without ruining charts and diagrams?**
+  Select **Smart Invert** in the Mode Picker (or press `Ctrl+D` to cycle modes). Its HLSL shader thresholds background luminance (`lum > 0.65`) while preserving non-neutral color saturation on figures and charts.
+- **How can I open 450 MB+ or 1,000-page scanned PDFs without lag on a 4 GB RAM laptop?**
+  Nighthawk uses Direct2D GPU tile caching and ahead-of-scroll preloading to hold memory around 45 MB even on 1,000-page scanned PDFs, and lets users lower `Settings -> PDF render resolution` to `75%` or `50%` on modest GPUs.
+- **Do annotations saved in Nighthawk open in Adobe Acrobat or Zotero?**
+  Yes. Nighthawk embeds standard PDF annotations directly inside the PDF file rather than a proprietary sidecar format, and also exports text notes cleanly to `.txt` via `Ctrl+Shift+E`.
+
+---
+
+## 9. Canonical Page Directory (21 URLs)
+
+- `https://www.nighthawkpdfreader.app/` — Overview, architecture, screenshots, and honest limits
+- `https://www.nighthawkpdfreader.app/download` — Official Windows 10/11 x64 setup `.exe` & portable `.zip` downloads
+- `https://www.nighthawkpdfreader.app/release-1-5` — Release v1.5.0 changelog (Dec 14, 2026)
+- `https://www.nighthawkpdfreader.app/nighthawk-tools-and-shortcuts` — Command Palette, panels, render resolution, and keyboard shortcuts
+- `https://www.nighthawkpdfreader.app/benchmarks` — 2026 Windows 11 startup, RAM, and scroll FPS benchmarks + PowerShell script
+- `https://www.nighthawkpdfreader.app/dark-mode` — All 14 biological and classic HLSL reading modes
+- `https://www.nighthawkpdfreader.app/pdf-dark-mode-without-inverting-images` — Technical Smart Invert HLSL shader guide
+- `https://www.nighthawkpdfreader.app/annotations` — Highlighting, freehand drawing, Notes panel, and PDF interoperability
+- `https://www.nighthawkpdfreader.app/security` — SHA-256 hashes, VirusTotal verification, SmartScreen FAQ, and zero-network check
+- `https://www.nighthawkpdfreader.app/privacy` — Local-first offline architecture and zero-telemetry policy
+- `https://www.nighthawkpdfreader.app/adobe-acrobat-alternative` — Nighthawk vs. Adobe Acrobat Reader
+- `https://www.nighthawkpdfreader.app/foxit-reader-alternative` — Nighthawk vs. Foxit PDF Reader
+- `https://www.nighthawkpdfreader.app/microsoft-edge-pdf-reader-alternative` — Nighthawk vs. Microsoft Edge PDF viewer
+- `https://www.nighthawkpdfreader.app/okular-and-pdfgear-alternative` — Nighthawk vs. Okular and PDFgear
+- `https://www.nighthawkpdfreader.app/sumatra-pdf-alternative-with-dark-mode` — Nighthawk vs. SumatraPDF
+- `https://www.nighthawkpdfreader.app/how-to-fix-pdf-scrolling-lag` — Fixing Windows PDF scrolling stutter
+- `https://www.nighthawkpdfreader.app/how-to-set-default-pdf-reader-windows-11` — Setting your default `.pdf` reader on Windows 11
+- `https://www.nighthawkpdfreader.app/pdf-reader-for-research-papers-and-students` — Academic PDF workflow, Zotero/Mendeley, and late-night reading
+- `https://www.nighthawkpdfreader.app/pdf-reader-for-low-end-pc` — Fast PDF reading for 4 GB RAM laptops and older PCs
+- `https://www.nighthawkpdfreader.app/large-pdf-viewer` — Viewing 450 MB+ blueprints and 1,000-page manuals
+- `https://www.nighthawkpdfreader.app/portable-pdf-reader-windows` — Running the 27.8 MiB portable ZIP from USB or non-admin Windows accounts

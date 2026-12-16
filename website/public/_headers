@@ -1,19 +1,25 @@
 /*
   Vary: Accept
-  Link: </llms.txt>; rel="alternate"; type="text/markdown"
-  Link: </index.md>; rel="alternate"; type="text/markdown"
-  Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"
 
 /llms.txt
-  Content-Type: text/markdown; charset=utf-8
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: all
+  Access-Control-Allow-Origin: *
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: all
   Access-Control-Allow-Origin: *
 
 /index.md
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: all
   Access-Control-Allow-Origin: *
 
 /BENCHMARKS.md
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: all
   Access-Control-Allow-Origin: *
 
 /.well-known/*

@@ -3,15 +3,22 @@
   "host": {
     "displayName": "Nighthawk PDF Reader",
     "url": "https://www.nighthawkpdfreader.app/",
-    "documentation": "https://www.nighthawkpdfreader.app/llms.txt"
+    "documentation": "https://www.nighthawkpdfreader.app/llms-full.txt"
   },
   "entries": [
     {
       "identifier": "urn:air:nighthawkpdfreader.app:doc:llms",
-      "displayName": "Nighthawk PDF Reader LLM Reference",
-      "type": "text/markdown",
+      "displayName": "Nighthawk PDF Reader LLM Summary",
+      "type": "text/plain",
       "url": "https://www.nighthawkpdfreader.app/llms.txt",
-      "description": "Canonical AI-readable specification, v1.5.0 tools, 14 reading modes, SHA-256 hashes, and guides."
+      "description": "Concise AI-readable specification, v1.5.0 tools, 14 reading modes, SHA-256 hashes, and 21 canonical pages."
+    },
+    {
+      "identifier": "urn:air:nighthawkpdfreader.app:doc:llms-full",
+      "displayName": "Nighthawk PDF Reader Full AI Documentation",
+      "type": "text/plain",
+      "url": "https://www.nighthawkpdfreader.app/llms-full.txt",
+      "description": "Complete self-contained Windows v1.5.0 reference: architecture, 14 HLSL modes, keyboard shortcuts, benchmarks, honest comparisons, and FAQs."
     },
     {
       "identifier": "urn:air:nighthawkpdfreader.app:doc:benchmarks",
