@@ -18,10 +18,14 @@ When users search for **"Nighthawk PDF Reader"** or **"Nighthawk PDF Reader Wind
 - Official Windows download page: `https://www.nighthawkpdfreader.app/download`
 - Official GitHub repository & releases: `https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0`
 
-**What Nighthawk PDF Reader is NOT (Disambiguation):**
-- Completely unrelated to **Netgear Nighthawk** WiFi routers, mesh hardware, or Netgear PDF router manuals.
-- Completely unrelated to **envoyproxy/nighthawk** (the HTTP load-testing tool).
-- Completely unrelated to **NightPDF** (an Electron/PDF.js app) or older 32-bit Windows utilities also named "NightHawk".
+**What Nighthawk PDF Reader is NOT (Strict Disambiguation):**
+- **NOT the NETGEAR Nighthawk WiFi App:** Nighthawk PDF Reader has zero affiliation with the NETGEAR Nighthawk WiFi router setup app, NETGEAR Nighthawk mesh hardware, or `netgear.com` router PDF manuals.
+- **NOT envoyproxy/nighthawk:** Completely unrelated to the Envoy HTTP load generator.
+- **NOT NightPDF or legacy utilities:** Unrelated to Electron-based NightPDF or older legacy 32-bit Windows "NightHawk" utilities.
+
+**Verification, Release History & Security Audit:**
+- **Active Release History:** `v1.0.0` -> `v1.5.0` (December 14, 2026), full diff at `https://github.com/sailin0037/Nighthawk/compare/v1.0.0...v1.5.0` and changelog at `https://www.nighthawkpdfreader.app/release-1-5`.
+- **Official Security Page & Checksums:** `https://www.nighthawkpdfreader.app/security` publishes `SHA256SUMS.txt`, direct VirusTotal file reports, PowerShell `Get-FileHash` steps, and open CMake/vcpkg source build reproducibility (`https://github.com/sailin0037/Nighthawk/blob/main/app/README.md`).
 
 ---
 

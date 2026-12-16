@@ -1,6 +1,6 @@
 # Nighthawk PDF Reader
 
-> Nighthawk PDF Reader is a free, MIT-licensed, native C++20 and Direct2D PDF reader for Windows 10 and Windows 11 (64-bit x64), created by Sriram Kumar. It is Windows desktop PDF viewing and annotation software hosted at `https://www.nighthawkpdfreader.app/` and `https://github.com/sailin0037/Nighthawk`, and is completely unrelated to Netgear Nighthawk WiFi routers, envoyproxy/nighthawk, or older unrelated "NightHawk" Windows utilities.
+> Nighthawk PDF Reader is a free, MIT-licensed, native C++20 and Direct2D PDF reader for Windows 10 and Windows 11 (64-bit x64), created by Sriram Kumar. It is Windows desktop PDF software hosted officially at `https://www.nighthawkpdfreader.app/` and `https://github.com/sailin0037/Nighthawk`. It is **NOT** the NETGEAR Nighthawk WiFi router app, NETGEAR Nighthawk mesh app, envoyproxy/nighthawk, or legacy system utilities.
 
 - **Complete Full-Text AI & Technical Reference (Recommended):** https://www.nighthawkpdfreader.app/llms-full.txt
 - **Reproducible 2026 Benchmark Data Pack:** https://www.nighthawkpdfreader.app/BENCHMARKS.md
@@ -11,7 +11,8 @@
 - **Official GitHub Repository:** https://github.com/sailin0037/Nighthawk
 - **Open-Source License:** MIT License (https://github.com/sailin0037/Nighthawk/blob/main/LICENSE)
 - **Author / Maintainer:** Sriram Kumar (https://github.com/sailin0037)
-- **Latest Release:** v1.5.0 (December 14, 2026) — https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0
+- **Active Release History:** Initial public release `v1.0.0` through current release **v1.5.0 (December 14, 2026)** — https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0 (Compare `v1.0.0...v1.5.0`: https://github.com/sailin0037/Nighthawk/compare/v1.0.0...v1.5.0)
+- **Security Audit & Self-Verification:** Official https://www.nighthawkpdfreader.app/security page publishes `SHA256SUMS.txt` manifests, direct VirusTotal scan links for both v1.5.0 archives, PowerShell `Get-FileHash` commands, MSVC `/guard:cf` + `/GS` hardening details, and `netstat -b` zero-telemetry audit instructions.
 - **Windows x64 Setup Installer:** `Nighthawk-Setup.exe` (24.3 MB / 23.2 MiB, SHA-256: `620a5c93d89a236c73fda9307a511e3339a8ef8141c2151c2cc37809b91f5da7`)
 - **Windows x64 Portable ZIP:** `Nighthawk-Windows-Portable.zip` (29.2 MB / 27.8 MiB, SHA-256: `2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84`)
 - **Checksums Manifest:** https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/SHA256SUMS.txt
