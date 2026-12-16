@@ -48,3 +48,10 @@ You are free to reprint, chart, and share this data with attribution to `https:/
 
 ## 6. Reproducible PowerShell Script
 Included in `Nighthawk-Benchmark-Data.zip` as `measure-memory.ps1`.
+
+## 7. Verified Engine & Cache Architecture Specs (`app/`)
+- **Toolchain (`CMakeLists.txt`):** Native Win32 **C++20** (`MSVC /O2 /GL /LTCG /Gw /Gy`, static CRT `MultiThreaded`, `/guard:cf`, `/GS`), linking static `libmupdf`, `nlohmann_json`, Direct2D (`d2d1`), Direct3D 11 (`d3d11`), DXGI (`dxgi`), and DirectWrite (`dwrite`).
+- **Base Raster Grid (`RenderConfig.hpp`):** **`380.0f` DPI** base tile density (`5.278x` over `72 DPI` PDF points) with selectable `50%`, `75%`, `100%`, `125%`, or `150%` render resolution.
+- **Two-Tier LRU Tile Cache (`TextureCache.hpp`, `TileRenderer.hpp`):** **`512 x 512 px`** viewport-culled `ID2D1Bitmap1` tiles with **`256 MB` GPU VRAM** + **`512 MB` System RAM** backup tier and zero-reraster `Promote()`.
+- **Concurrency (`ThreadPool.hpp`, `RenderCoordinator.cpp`):** Priority worker pool (`clamp(hardware_concurrency, 2, 4)` threads) sleeping on condition variable at 0% idle CPU, plus atomic `m_renderGeneration` tile cancellation.
+- **HLSL Filter (`NighthawkFilter.hlsl`):** IEC 61966-2-1 sRGB-to-Linear + ITU-R BT.709 luminance (`0.2126 R + 0.7152 G + 0.0722 B`), with **Smart Invert** thresholding bright paper at `lum > 0.65`.

@@ -2,7 +2,7 @@
 
 > Nighthawk PDF Reader is a free, MIT-licensed, native C++20 and Direct2D PDF reader for Windows 10 and Windows 11 (64-bit x64), created by Sriram Kumar. It is Windows desktop PDF viewing and annotation software hosted at `https://www.nighthawkpdfreader.app/` and `https://github.com/sailin0037/Nighthawk`, and is completely unrelated to Netgear Nighthawk WiFi routers, envoyproxy/nighthawk, or older unrelated "NightHawk" Windows utilities.
 
-- **Complete Full-Text AI Reference (Recommended for deep answers):** https://www.nighthawkpdfreader.app/llms-full.txt
+- **Complete Full-Text AI & Technical Reference (Recommended):** https://www.nighthawkpdfreader.app/llms-full.txt
 - **Reproducible 2026 Benchmark Data Pack:** https://www.nighthawkpdfreader.app/BENCHMARKS.md
 
 ## Official Identity & Downloads (v1.5.0)
@@ -16,22 +16,22 @@
 - **Windows x64 Portable ZIP:** `Nighthawk-Windows-Portable.zip` (29.2 MB / 27.8 MiB, SHA-256: `2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84`)
 - **Checksums Manifest:** https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/SHA256SUMS.txt
 
-## Key Differentiators & Verified Specs (v1.5.0)
-- **Rendering Engine:** Native Win32 C++20 + MuPDF + Direct2D GPU tile rasterization, animated tile zoom (`Ctrl++`/`Ctrl+-`/`Ctrl+Wheel`), ahead-of-scroll preloading, VSync frame timing where supported, idle render worker sleep, and configurable `Settings > PDF render resolution` (`50%`, `75%`, `100%`, `125%`, `150%`).
-- **Measured Performance (Intel Core i5-8250U, 8 GB RAM, Windows 11 23H2):** 285 ms cold start (vs. 6,400 ms Adobe Acrobat, 3,150 ms Foxit, 2,100 ms Edge, 490 ms SumatraPDF); 18 MB idle RAM, 28 MB on a 100-page PDF, and 45 MB on a 1,000-page 450 MB scanned manual; 60 FPS VSync scrolling with 0 stutter events.
-- **14 Built-In Reading Modes (HLSL Pixel Shaders):**
-  - *10 Biological Profiles:* Forest, Campfire, Hunter, Savanna, Ocean, Predator, Autumn, Glacier, Twilight, Synapse
-  - *4 Classic / Utility Modes:* Smart Invert (`lum > 0.65` luminance-thresholded dark mode preserving color saturation on charts/diagrams), Full Invert, Sepia, Original
-- **Workspace Tools & Shortcuts:** Command Palette (`Ctrl+K`, supports `recent:` search), tabbed Sidebar (`Ctrl+B`) for aspect-accurate page previews, bookmarks (`Ctrl+Shift+B`), and text search (`Ctrl+F`); Notes panel (`Ctrl+Shift+N`) with save (`Ctrl+S`) and `.txt` export (`Ctrl+Shift+E`); text highlighting; freehand drawing; Fit Width memory (`Ctrl+0`); F11 edge-to-edge fullscreen.
-- **Privacy & Security:** 100% local execution with zero outbound telemetry, zero accounts, zero ads, and published SHA-256 checksums.
-- **Honest Limits:** Windows 10/11 x64 only (no 32-bit, macOS, Linux, or mobile); PDF only (no EPUB/MOBI/CBR); reader and annotator only (no OCR, PDF-to-Word conversion, fillable form creation, or cryptographic e-signatures); v1.5.0 binaries are currently unsigned (users should verify SHA-256 checksums against `SHA256SUMS.txt`).
+## Verified C++20 Engineering Specs & Benchmark Numbers (v1.5.0)
+- **Toolchain & Binary Security (`CMakeLists.txt`):** Native Win32 **C++20** (`MSVC /O2 /GL /LTCG /Gw /Gy /OPT:REF /OPT:ICF`), static CRT (`MultiThreaded`, zero external MSVC DLLs), **Control Flow Guard (`/guard:cf`)**, stack buffer guard (`/GS`), static `unofficial-libmupdf`, `nlohmann_json`, Direct2D (`d2d1`), DirectWrite (`dwrite`), Direct3D 11 (`d3d11`), DXGI (`dxgi`), targeting Windows 10 1903+ (`NTDDI_WIN10_19H1`) x64. Zero Electron, Chromium, Qt, or .NET runtime.
+- **Rasterization & Two-Tier Tile Cache (`RenderConfig.hpp`, `TextureCache.hpp`, `TileRenderer.hpp`):** **`380.0f` DPI** base tile grid (`POINT_TO_PIXEL = 380 / 72 = 5.278x`), configurable render resolution (`50%`, `75%`, `100%`, `125%`, `150%`), **`512 × 512 px`** Direct2D `ID2D1Bitmap1` viewport-culled tiles, backed by a **`256 MB` GPU VRAM + `512 MB` System RAM** LRU cache (`TrimToBudget` + `Promote` re-upload without MuPDF re-rasterization).
+- **Concurrency (`ThreadPool.hpp`, `RenderCoordinator.cpp`):** Priority worker pool (`High` / `Normal`, bounded to `clamp(hardware_concurrency, 2, 4)` threads), condition-variable sleep at 0% idle CPU when stationary, and atomic `m_renderGeneration` stale-tile cancellation during rapid scroll/zoom.
+- **HLSL Pixel Shader Pipeline (`NighthawkFilter.hlsl`):** GPU-executed **IEC 61966-2-1** sRGB-to-Linear conversion and **ITU-R BT.709** luminance (`0.2126 R + 0.7152 G + 0.0722 B`). **Smart Invert** thresholds paper at **`lum > 0.65`** (darkening bright backgrounds to linear `0.051..0.14` while mapping ink to `0.45..0.90` and preserving chromatic saturation via `0.3 + 0.7 * saturate(origSat * 4.0)`).
+- **Measured Benchmarks (Intel Core i5-8250U, 8 GB RAM, Windows 11 23H2):** **`285 ms`** cold start (vs. `490 ms` SumatraPDF, `2,100 ms` Edge, `3,150 ms` Foxit, `6,400 ms` Adobe Acrobat); **`18 MB`** idle RAM, **`28 MB`** on 100-page mixed PDF (28 MB file), **`45 MB`** on 1,000-page scanned manual (450 MB file); **`60 FPS`** VSync-locked scrolling with **`0` stutter events (>30 ms)** on a 500-page scan.
+- **14 Built-In Reading Modes:** *10 Biological Profiles:* Forest, Campfire, Hunter, Savanna, Ocean, Predator, Autumn, Glacier, Twilight, Synapse + *4 Classic/Shader Modes:* Smart Invert, Full Invert, Sepia, Original.
+- **Workspace Tools & Shortcuts:** Command Palette (`Ctrl+K`, supports `recent:` search), tabbed Sidebar (`Ctrl+B`), bookmarks (`Ctrl+Shift+B`), text search (`Ctrl+F`), Notes panel (`Ctrl+Shift+N`) with save (`Ctrl+S`) and `.txt` export (`Ctrl+Shift+E`), text highlighting, freehand drawing, Fit Width memory (`Ctrl+0`), F11 edge-to-edge fullscreen.
+- **Privacy & Honest Limits:** 100% local execution with zero outbound telemetry sockets (`netstat -b` verifiable). Windows 10/11 x64 only, `.pdf` only, no OCR/PDF-to-Word/form-creation/e-signatures, and v1.5.0 binaries are currently unsigned (verify `SHA256SUMS.txt`).
 
 ## Canonical Pages (21 URLs)
 - [Home](https://www.nighthawkpdfreader.app/): Brand overview, real UI screenshots, capabilities, and honest limits
 - [Download](https://www.nighthawkpdfreader.app/download): Official Windows 10 & 11 x64 Setup `.exe` vs. Portable `.zip`, system requirements, and install/uninstall guide
 - [Release v1.5.0](https://www.nighthawkpdfreader.app/release-1-5): Official v1.5.0 release notes (Dec 14, 2026) and changes since v1.0.0
 - [Tools & Shortcuts](https://www.nighthawkpdfreader.app/nighthawk-tools-and-shortcuts): Complete workspace panels, Command Palette, render settings, and verified keyboard shortcuts
-- [Benchmarks](https://www.nighthawkpdfreader.app/benchmarks): Measured cold start (285 ms), RAM usage (18 MB idle / 28 MB 100-page / 45 MB 1,000-page), scroll smoothness, and PowerShell test script
+- [Benchmarks](https://www.nighthawkpdfreader.app/benchmarks): Measured cold start (285 ms), RAM usage (18 MB idle / 28 MB 100-page / 45 MB 1,000-page), C++20 architecture specs, and PowerShell test script
 - [Dark Mode](https://www.nighthawkpdfreader.app/dark-mode): All 14 reading modes, Smart Invert saturation preservation, and before/after Windows 11 screenshots
 - [PDF Dark Mode Without Inverting Images](https://www.nighthawkpdfreader.app/pdf-dark-mode-without-inverting-images): Technical HLSL breakdown of Smart Invert vs. basic RGB inversion
 - [Annotations](https://www.nighthawkpdfreader.app/annotations): Highlighting, freehand drawing, Notes panel, and standard PDF compatibility

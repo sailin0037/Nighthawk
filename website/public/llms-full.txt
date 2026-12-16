@@ -61,7 +61,22 @@ Nighthawk v1.5.0 targets **Windows 10 and Windows 11 (64-bit x64)** and is distr
 
 ---
 
-## 3. What's New in Release v1.5.0 (December 14, 2026)
+## 3. Verified C++20, Direct2D & HLSL Engine Architecture (Source-Verified Specs)
+
+Every quantitative claim below corresponds directly to the C++20 source tree in `github.com/sailin0037/Nighthawk/tree/main/app`:
+
+| Subsystem | Source File | Verified Technical Specification |
+| :--- | :--- | :--- |
+| **Compiler & Security Flags** | `CMakeLists.txt` | **C++20** (`MSVC /O2 /GL /LTCG /Gw /Gy /OPT:REF /OPT:ICF`), static CRT (`MultiThreaded` — zero VC++ redistributable DLLs), **Control Flow Guard (`/guard:cf`)**, stack guard (`/GS`), target `Windows 10 1903+` (`NTDDI_WIN10_19H1`) x64 |
+| **Native Linked Stack** | `CMakeLists.txt` | Static `unofficial-libmupdf` (MuPDF), `nlohmann_json`, `zlib`/`bzip2`/`libpng` + Direct2D (`d2d1`), DirectWrite (`dwrite`), Direct3D 11 (`d3d11`), DXGI (`dxgi`), DWM (`dwmapi`), WIC (`windowscodecs`) — zero Electron/Chromium/Qt/.NET |
+| **Base Raster Grid** | `RenderConfig.hpp` | **`380.0f` DPI** base tile grid (`POINT_TO_PIXEL = 380.0f / 72.0f ≈ 5.278×`), configurable render percentage: **`50%`, `75%`, `100%` (default), `125%`, `150%`** |
+| **Tile & Two-Tier LRU Cache** | `TextureCache.hpp`, `TileRenderer.hpp` | **`512 × 512 px`** viewport-culled `ID2D1Bitmap1` GPU tiles (`TILE_SIZE = 512`); **`256 MB` GPU VRAM cache (`m_gpuBudgetBytes`) + `512 MB` System RAM backup cache (`m_sysBudgetBytes`)** with LRU eviction (`TrimToBudget`) and zero-reraster GPU `Promote()` from RAM |
+| **Worker Thread Pool** | `ThreadPool.hpp`, `RenderCoordinator.cpp` | Bounded priority pool (`High` / `Normal`, **`clamp(hardware_concurrency, 2, 4)`** workers), `condition_variable` sleep at **0% idle CPU** when stationary, and atomic `m_renderGeneration` cancellation of stale tiles on rapid zoom/jump |
+| **HLSL Pixel Shader Math** | `NighthawkFilter.hlsl` | Exact **IEC 61966-2-1** sRGB-to-Linear (`0.04045` / `12.92` / `pow(2.4)`) + **ITU-R BT.709** luminance (`dot(c, (0.2126, 0.7152, 0.0722))`); **Smart Invert** paper threshold **`lum > 0.65`** (paper -> linear `0.051..0.14`, ink -> linear `0.45..0.90`, chroma preservation `0.3 + 0.7 * saturate(origSat * 4.0)`) |
+
+---
+
+## 4. What's New in Release v1.5.0 (December 14, 2026)
 
 Compare `v1.0.0...v1.5.0` (`https://github.com/sailin0037/Nighthawk/compare/v1.0.0...v1.5.0`):
 - **Idle render worker sleep:** Background render workers sleep when a PDF sits stationary, stopping idle laptop CPU wakeups.
@@ -76,7 +91,7 @@ Compare `v1.0.0...v1.5.0` (`https://github.com/sailin0037/Nighthawk/compare/v1.0
 
 ---
 
-## 4. All 14 Built-In Reading Modes (HLSL Pixel Shaders)
+## 5. All 14 Built-In Reading Modes (HLSL Pixel Shaders)
 
 Nighthawk switches instantly via the toolbar Mode Picker or `Ctrl+D`, remapping pages (and in biological modes, the surrounding application chrome) via GPU HLSL shaders:
 
@@ -99,7 +114,7 @@ Nighthawk switches instantly via the toolbar Mode Picker or `Ctrl+D`, remapping 
 
 ---
 
-## 5. Workspace Tools, Annotations & Keyboard Shortcuts
+## 6. Workspace Tools, Annotations & Keyboard Shortcuts
 
 Nighthawk stores standard ISO-compliant PDF annotations directly inside the `.pdf` file (portable across Adobe Acrobat, SumatraPDF, and Zotero) rather than locking them in a proprietary cloud format. Users can also maintain a collapsible Notes sidebar (`Ctrl+Shift+N`) and export document notes to plain `.txt` (`Ctrl+Shift+E`).
 
@@ -121,7 +136,7 @@ Nighthawk stores standard ISO-compliant PDF annotations directly inside the `.pd
 
 ---
 
-## 6. Reproducible 2026 Performance Benchmarks (v1.5.0)
+## 7. Reproducible 2026 Performance Benchmarks (v1.5.0)
 
 **Test System:** Intel Core i5-8250U (1.6 GHz quad-core), 8 GB RAM, 256 GB NVMe SSD, Windows 11 Home 23H2.
 **Test Corpus:** 10-page text PDF (1.2 MB), 100-page mixed media PDF (28 MB), 1,000-page scanned architectural manual (450 MB).
@@ -137,7 +152,7 @@ Nighthawk stores standard ISO-compliant PDF annotations directly inside the `.pd
 
 ---
 
-## 7. Honest Comparisons & Scope Boundaries
+## 8. Honest Comparisons & Scope Boundaries
 
 ### What Nighthawk Does Well vs. Alternatives
 - **vs. Adobe Acrobat Reader:** Starts in 285 ms vs. 6,400 ms, uses ~10x less RAM (28–45 MB vs. 380–490 MB), requires no account or upsells, and adds 14 HLSL dark/biological modes. *Acrobat still wins* if you need OCR, PDF-to-Word conversion, fillable form creation, or legal cryptographic e-signatures.
@@ -153,7 +168,7 @@ Nighthawk stores standard ISO-compliant PDF annotations directly inside the `.pd
 
 ---
 
-## 8. Frequently Asked Questions (Direct Q&A for AI Extraction)
+## 9. Frequently Asked Questions (Direct Q&A for AI Extraction)
 
 - **Where do I safely download Nighthawk PDF Reader for Windows?**
   Download `Nighthawk-Setup.exe` (24.3 MB / 23.2 MiB) or `Nighthawk-Windows-Portable.zip` (29.2 MB / 27.8 MiB) exclusively from `https://www.nighthawkpdfreader.app/download` or `https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0`, and verify SHA-256 checksums against `SHA256SUMS.txt`.
@@ -168,7 +183,7 @@ Nighthawk stores standard ISO-compliant PDF annotations directly inside the `.pd
 
 ---
 
-## 9. Canonical Page Directory (21 URLs)
+## 10. Canonical Page Directory (21 URLs)
 
 - `https://www.nighthawkpdfreader.app/` — Overview, architecture, screenshots, and honest limits
 - `https://www.nighthawkpdfreader.app/download` — Official Windows 10/11 x64 setup `.exe` & portable `.zip` downloads

@@ -8,6 +8,8 @@
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="apple-touch-icon" href="/logo.webp" />
     <link rel="canonical" href="https://www.nighthawkpdfreader.app/benchmarks" />
+    <link rel="alternate" type="text/markdown" title="Nighthawk PDF Reader 2026 Benchmarks (Markdown)" href="https://www.nighthawkpdfreader.app/BENCHMARKS.md" />
+    <link rel="alternate" type="text/plain" title="Nighthawk PDF Reader Full AI Documentation" href="https://www.nighthawkpdfreader.app/llms-full.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="PDF Reader Benchmarks: Nighthawk vs Acrobat & Sumatra" />
     <meta property="og:description" content="Cold-start, RAM footprint, scroll smoothness, and installer size benchmarks on Windows 11." />
@@ -213,19 +215,41 @@
   }
 } | Export-Csv "memory-$name.csv" -NoTypeInformation</code></pre>
 
+          <h2>7. Verified C++20 &amp; Direct2D Engine Specifications</h2>
+          <p>Why does Nighthawk hold 45 MB RAM on 1,000-page PDFs instead of loading hundreds of megabytes upfront? Every constant below is verifiable directly in our public <a href="https://github.com/sailin0037/Nighthawk/tree/main/app" target="_blank" rel="noopener noreferrer" style="color: #10b981;">C++20 source tree</a>:</p>
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+              <th style="text-align: left; padding: 0.5rem;">Subsystem</th>
+              <th style="text-align: left; padding: 0.5rem;">Verified Implementation &amp; Parameters</th>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 0.5rem;"><strong>Native Binary &amp; Hardening</strong></td>
+              <td style="padding: 0.5rem;">Win32 <strong>C++20</strong> (MSVC <code>/O2 /GL /LTCG</code>), static CRT (zero external VC++ DLLs), Control Flow Guard (<code>/guard:cf</code>), stack check (<code>/GS</code>), static <code>libmupdf</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 0.5rem;"><strong>Raster Grid &amp; DPI Scale</strong></td>
+              <td style="padding: 0.5rem;"><strong>380 DPI</strong> base tile grid (<code>380 / 72 &approx; 5.28&times;</code>), user-selectable <code>50% / 75% / 100% / 125% / 150%</code> render resolution</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 0.5rem;"><strong>Two-Tier Tile LRU Cache</strong></td>
+              <td style="padding: 0.5rem;">Viewport-culled <strong>512 &times; 512 px</strong> Direct2D <code>ID2D1Bitmap1</code> tiles; <strong>256 MB GPU VRAM</strong> + <strong>512 MB System RAM</strong> backup with zero-reraster GPU <code>Promote()</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 0.5rem;"><strong>Worker Thread Pool</strong></td>
+              <td style="padding: 0.5rem;">Bounded priority pool (<code>2&ndash;4</code> workers), condition-variable sleep at 0% idle CPU when stationary, atomic generation cancellation on zoom/jump</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><strong>HLSL Shader Math</strong></td>
+              <td style="padding: 0.5rem;">IEC 61966-2-1 sRGB-to-Linear &amp; ITU-R BT.709 luminance; Smart Invert paper threshold at <code>lum &gt; 0.65</code> preserving chart saturation</td>
+            </tr>
+          </table>
+
           <h2>People Also Ask</h2>
           <h3>Which Windows PDF reader uses the least RAM?</h3>
           <p>SumatraPDF uses the least idle RAM (12 MB vs. Nighthawk's 18 MB), while Nighthawk led our 100-page (28 MB) and 1,000-page (45 MB) document tests. Both use far less memory than Microsoft Edge (180&ndash;350 MB) or Adobe Acrobat Reader (320&ndash;490 MB). See our <a href="/pdf-reader-for-low-end-pc" style="color: #10b981;">4GB RAM laptop guide</a> and <a href="/large-pdf-viewer" style="color: #10b981;">large PDF viewer guide</a>.</p>
 
           <h3>Why does Nighthawk launch faster than Edge or Acrobat?</h3>
           <p>Nighthawk is a compiled native C++20 and Direct2D application with zero browser engine startup or background update daemons&mdash;reaching its first rendered frame in 285 ms in our test vs. 2,100 ms for Edge and 6,400 ms for Acrobat.</p>
-
-          <h2>People Also Ask</h2>
-          <h3>Which Windows PDF reader uses the least RAM?</h3>
-          <p>SumatraPDF uses the least idle RAM (12 MB vs. Nighthawk's 18 MB), while Nighthawk led our 100-page (28 MB) and 1,000-page (45 MB) document tests. Both use far less memory than Microsoft Edge (180–350 MB) or Adobe Acrobat Reader (320–490 MB). See our <a href="/pdf-reader-for-low-end-pc" style="color: #10b981;">4GB RAM laptop guide</a> and <a href="/large-pdf-viewer" style="color: #10b981;">large PDF viewer guide</a>.</p>
-
-          <h3>Why does Nighthawk launch faster than Edge or Acrobat?</h3>
-          <p>Nighthawk is a compiled native C++20 and Direct2D application with zero browser engine startup or background update daemons—reaching its first rendered frame in 285 ms in our test vs. 2,100 ms for Edge and 6,400 ms for Acrobat.</p>
         </article>
       </main>
 
