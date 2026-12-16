@@ -1,7 +1,4 @@
-https://nighthawkpdfreader.app/* https://www.nighthawkpdfreader.app/:splat 301
-http://nighthawkpdfreader.app/* https://www.nighthawkpdfreader.app/:splat 301
-http://www.nighthawkpdfreader.app/* https://www.nighthawkpdfreader.app/:splat 301
-
+# Retired doorway URLs (301 permanent redirects)
 /trust /security 301
 /performance /benchmarks 301
 /performance.html /benchmarks 301
@@ -39,4 +36,3 @@ http://www.nighthawkpdfreader.app/* https://www.nighthawkpdfreader.app/:splat 30
 /foxit-reader-free-alternative.html /foxit-reader-alternative 301
 /how-to-fix-pdf-rendering-lag /how-to-fix-pdf-scrolling-lag 301
 /how-to-fix-pdf-rendering-lag.html /how-to-fix-pdf-scrolling-lag 301
-
