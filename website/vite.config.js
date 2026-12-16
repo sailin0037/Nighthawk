@@ -33,6 +33,8 @@ export default defineConfig({
     })
   ],
   build: {
+    outDir: resolve(currentDir, '../dist'),
+    emptyOutDir: true,
     target: 'esnext',
     rollupOptions: {
       input
