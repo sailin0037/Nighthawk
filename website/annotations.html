@@ -1,101 +1,108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PDF Highlighting &amp; Annotations | Nighthawk PDF Reader</title>
-    <meta name="description" content="Use Nighthawk on Windows to highlight text, add notes, and annotate research PDFs. Learn how the Notes and Pages panels work with Fit Width in v1.5.0." />
-    <link rel="canonical" href="https://www.nighthawkpdfreader.app/annotations" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Nighthawk PDF Reader" />
-    <meta property="og:title" content="PDF Highlighting &amp; Annotations | Nighthawk PDF Reader" />
-    <meta property="og:description" content="Use Nighthawk on Windows to highlight text, add notes, and annotate research PDFs. Learn how the Notes and Pages panels work with Fit Width in v1.5.0." />
-    <meta property="og:url" content="https://www.nighthawkpdfreader.app/annotations" />
-    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
-    <meta property="og:image:alt" content="Nighthawk PDF Reader for Windows" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PDF Highlighting &amp; Annotations | Nighthawk PDF Reader" />
-    <meta name="twitter:description" content="Use Nighthawk on Windows to highlight text, add notes, and annotate research PDFs. Learn how the Notes and Pages panels work with Fit Width in v1.5.0." />
-    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <title>Free PDF Highlighter, Drawing &amp; Notes Panel | Nighthawk</title>
+    <meta name="description" content="Highlight text, draw freehand, review markups in the Notes panel, and jump via bookmarks and page previews&mdash;100% free and offline in Nighthawk PDF Reader." />
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="apple-touch-icon" href="/logo.webp" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.nighthawkpdfreader.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Highlight and annotate PDFs on Windows",
-          "item": "https://www.nighthawkpdfreader.app/annotations"
-        }
-      ]
-    }
-    </script>
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/annotations" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free PDF Highlighter, Drawing & Notes Panel | Nighthawk" />
+    <meta property="og:description" content="Highlight passages, draw freehand, and navigate with the Notes panel, bookmarks, and page previews&mdash;zero paywalls." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/annotations" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free PDF Highlighter, Drawing & Notes Panel | Nighthawk" />
+    <meta name="twitter:description" content="Highlight passages, draw freehand, and navigate with the Notes panel, bookmarks, and page previews." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <link rel="preload" href="/nighthawk-normal-mode-windows.webp" as="image" type="image/webp" />
   </head>
-  <body data-page="annotations">
+  <body>
+    <canvas id="webgl-canvas"></canvas>
     <div class="site-wrapper">
       <header class="header">
-        <a href="/" class="logo">Nighthawk</a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
           <a href="/benchmarks">Benchmarks</a>
           <a href="/dark-mode">Dark Mode</a>
-          <a href="/annotations">Annotations</a>
+          <a href="/annotations" style="color: #10b981; font-weight: 600;">Annotations</a>
           <a href="/security">Security</a>
-          <a href="/release-1-5">What's New</a>
         </nav>
         <div class="header-actions">
-          <a href="/download" class="btn btn-white">Download</a>
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download v1.5.0 &rsaquo;</a>
         </div>
       </header>
-      <main class="document-article">
-        <article>
-          <header class="document-heading">
-            <h1>Highlight and annotate PDFs on Windows</h1>
-            <p class="document-lead">Use highlights, notes, or freehand marks while you read. The Notes panel gives you a place to revisit your annotations, and Pages helps you jump to a page by thumbnail.</p>
-          </header>
-          <h2>A workflow for papers and textbooks</h2>
-          <ol>
-            <li>Open the paper and switch to Fit Width for reading. Use Pages to jump between sections.</li>
-            <li>Highlight key passages and add a note beside each one to record your own question or summary.</li>
-            <li>Use the Notes panel to revisit annotations before writing a summary. Save the document to keep the markups.</li>
-          </ol>
-          <h2>Keep your place when panels close</h2>
-          <p>In v1.5.0, closing either side panel returns the available width to the document and keeps your reading position. See <a href="/release-1-5">the other changes in v1.5.0</a>.</p>
-        </article>
+
+      <main class="prose">
+        <h1>Free PDF Annotations, Drawing &amp; Notes Panel</h1>
+        <p>Many Windows PDF viewers lock basic highlighting or drawing behind subscriptions or leave annotations trapped in proprietary sidecar files. Nighthawk includes highlighting, freehand drawing, a collapsible Notes panel, bookmarks, and aspect-accurate page previews completely free and offline.</p>
+
+        <figure style="margin: 1.5rem 0;">
+          <img src="/nighthawk-normal-mode-windows.webp" alt="Nighthawk PDF Reader workspace showing document toolbar, sidebar, and page navigation on Windows 11" width="1600" height="847" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);" />
+          <figcaption style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">Nighthawk v1.5.0 reading workspace with toolbar, Pages/Notes sidebar, and Fit Width layout.</figcaption>
+        </figure>
+
+        <h2>Built-In Markup &amp; Navigation Tools</h2>
+        <ul>
+          <li><strong>Text Highlighting:</strong> Mark passages directly over selectable PDF text without watermarks or limits.</li>
+          <li><strong>Freehand Drawing:</strong> Sketch diagrams, underline equations, or circle clauses using a mouse or pen input.</li>
+          <li><strong>Notes Panel:</strong> Review, jump to, and manage your annotations in one sidebar panel. Closing Pages or Notes automatically restores the full document width when Fit Width mode is active.</li>
+          <li><strong>Bookmarks &amp; Page Previews:</strong> Move cleanly through multi-hundred-page manuals and textbooks with aspect-ratio-accurate thumbnails.</li>
+        </ul>
+
+        <h2>Standard PDF Storage &amp; Interoperability</h2>
+        <p>Nighthawk writes standard PDF annotations directly into the document file rather than locking them inside a cloud account. That keeps your workflow portable across other ISO-compliant desktop readers and reference tools&mdash;such as Adobe Acrobat, SumatraPDF, and Zotero&mdash;when you share annotated PDFs with collaborators or archive papers locally.</p>
+
+        <h2>Direct2D Speed Even on Annotated Files</h2>
+        <p>Annotations are composited inside Nighthawk's Direct2D GPU rendering pipeline alongside cached page tiles, so scrolling through heavily marked-up textbooks or research papers stays responsive. Pair your study session with <a href="/dark-mode" style="color: #10b981;">Savanna, Campfire, or Smart Invert dark mode</a> or read our <a href="/pdf-reader-for-research-papers-and-students" style="color: #10b981;">academic &amp; student PDF workflow guide</a>.</p>
+
+        <h2>Honest Scope (What Nighthawk Does Not Do)</h2>
+        <p>Nighthawk is focused on reading, highlighting, drawing, and navigating PDFs. It does <strong>not</strong> perform OCR on scanned images, convert PDFs to Word, create fillable interactive forms, or apply cryptographic e-signatures. If you need full document authoring, see our <a href="/adobe-acrobat-alternative" style="color: #10b981;">Adobe Acrobat comparison</a> or <a href="/foxit-reader-alternative" style="color: #10b981;">Foxit comparison</a>.</p>
+
+        <h2>People Also Ask</h2>
+        <h3>Can I highlight and draw on PDFs offline for free on Windows?</h3>
+        <p>Yes. Nighthawk includes free text highlighting, freehand pen/stylus drawing, and a collapsible Notes panel with zero paywalls, watermarks, or cloud account sign-in.</p>
+
+        <h3>Do annotations saved in Nighthawk open in Adobe Acrobat or Zotero?</h3>
+        <p>Yes. Nighthawk writes standard PDF annotations directly into the document file rather than a proprietary sidecar format, so highlighted passages and notes travel cleanly with the PDF.</p>
       </main>
-      <footer class="site-footer">
-        <nav aria-label="Footer">
-          <div>
-            <strong>Product</strong>
-            <a href="/download">Download for Windows</a>
-            <a href="/release-1-5">Release notes</a>
-            <a href="/dark-mode">Dark modes</a>
-            <a href="/annotations">Annotations</a>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
           </div>
-          <div>
-            <strong>Guides and comparisons</strong>
-            <a href="/benchmarks">Benchmarks</a>
-            <a href="/how-to-fix-pdf-scrolling-lag">PDF scrolling guide</a>
-            <a href="/adobe-acrobat-alternative">Nighthawk vs. Acrobat</a>
-            <a href="/sumatra-pdf-alternative-with-dark-mode">Nighthawk vs. SumatraPDF</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
           </div>
-          <div>
-            <strong>Trust and source</strong>
-            <a href="/security">Security and checksums</a>
-            <a href="/privacy">Privacy</a>
-            <a href="https://github.com/sailin0037/Nighthawk">GitHub repository</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
           </div>
-        </nav>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>

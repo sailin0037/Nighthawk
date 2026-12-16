@@ -1,100 +1,160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nighthawk vs. SumatraPDF for Dark Reading</title>
-    <meta name="description" content="Compare Nighthawk&#x27;s built-in PDF reading palettes with SumatraPDF&#x27;s theme and page color settings, and see which Windows viewer fits your workflow." />
-    <link rel="canonical" href="https://www.nighthawkpdfreader.app/sumatra-pdf-alternative-with-dark-mode" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Nighthawk PDF Reader" />
-    <meta property="og:title" content="Nighthawk vs. SumatraPDF for Dark Reading" />
-    <meta property="og:description" content="Compare Nighthawk&#x27;s built-in PDF reading palettes with SumatraPDF&#x27;s theme and page color settings, and see which Windows viewer fits your workflow." />
-    <meta property="og:url" content="https://www.nighthawkpdfreader.app/sumatra-pdf-alternative-with-dark-mode" />
-    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
-    <meta property="og:image:alt" content="Nighthawk PDF Reader for Windows" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nighthawk vs. SumatraPDF for Dark Reading" />
-    <meta name="twitter:description" content="Compare Nighthawk&#x27;s built-in PDF reading palettes with SumatraPDF&#x27;s theme and page color settings, and see which Windows viewer fits your workflow." />
-    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <title>Nighthawk vs SumatraPDF: Honest Dark Mode Comparison</title>
+    <meta name="description" content="Comparing Nighthawk v1.5.0 and SumatraPDF on Windows: dark mode shaders, scrolling, annotations, RAM footprint, file formats, and where SumatraPDF still wins." />
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="apple-touch-icon" href="/logo.webp" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.nighthawkpdfreader.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Nighthawk vs. SumatraPDF for dark reading",
-          "item": "https://www.nighthawkpdfreader.app/sumatra-pdf-alternative-with-dark-mode"
-        }
-      ]
-    }
-    </script>
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/sumatra-pdf-alternative-with-dark-mode" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Nighthawk vs SumatraPDF: Honest Dark Mode Comparison" />
+    <meta property="og:description" content="How Nighthawk v1.5.0 compares against SumatraPDF for dark mode, Direct2D scrolling, annotations, and multi-format support." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/sumatra-pdf-alternative-with-dark-mode" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nighthawk vs SumatraPDF: Honest Dark Mode Comparison" />
+    <meta name="twitter:description" content="Nighthawk v1.5.0 vs SumatraPDF: dark reading modes, RAM, cold start, and where Sumatra wins." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
+    <link rel="preload" href="/nighthawk-predator-dark-mode-windows.webp" as="image" type="image/webp" />
   </head>
-  <body data-page="sumatra">
+  <body>
+    <canvas id="webgl-canvas"></canvas>
     <div class="site-wrapper">
       <header class="header">
-        <a href="/" class="logo">Nighthawk</a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
           <a href="/benchmarks">Benchmarks</a>
           <a href="/dark-mode">Dark Mode</a>
           <a href="/annotations">Annotations</a>
           <a href="/security">Security</a>
-          <a href="/release-1-5">What's New</a>
         </nav>
         <div class="header-actions">
-          <a href="/download" class="btn btn-white">Download</a>
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download v1.5.0 &rsaquo;</a>
         </div>
       </header>
-      <main class="document-article">
-        <article>
-          <header class="document-heading">
-            <h1>Nighthawk vs. SumatraPDF for dark reading</h1>
-            <p class="document-lead">Both are Windows viewers that offer dark reading options. Nighthawk gives you PDF palettes in its mode picker. SumatraPDF offers document color settings and also reads several e-book formats.</p>
-          </header>
-          <h2>Change the page colors</h2>
-          <ul>
-            <li><strong>Nighthawk:</strong> Choose a preset from the reading mode picker. See <a href="/dark-mode">Predator mode in Nighthawk</a> and the text-edge fix in v1.5.0.</li>
-            <li><strong>SumatraPDF:</strong> Check how your version handles page colors and themes. Its documentation describes <a href="https://www.sumatrapdfreader.org/docs/Customize-theme-colors">theme and document colors</a> and the <a href="https://www.sumatrapdfreader.org/docs/Advanced-options-settings">text and background settings</a>.</li>
-          </ul>
-          <h2>Choose for your document formats</h2>
-          <p>SumatraPDF supports formats such as EPUB and DjVu alongside PDF. Choose <a href="/download">Nighthawk</a> if you want its PDF reading presets, Notes panel, and render-resolution control.</p>
-        </article>
+
+      <main class="prose">
+        <h1>Nighthawk vs. SumatraPDF: Honest Comparison</h1>
+        <p>SumatraPDF is a benchmark of lightweight Windows software. Both Nighthawk and SumatraPDF use MuPDF under the hood, stay offline, and avoid telemetry&mdash;so choosing between them comes down to dark mode ergonomics, Direct2D rendering vs. GDI+, annotations, and file-format breadth.</p>
+
+        <figure style="margin: 1.5rem 0;">
+          <img src="/nighthawk-predator-dark-mode-windows.webp" alt="Nighthawk PDF Reader running Predator dark mode on Windows 11" width="1600" height="850" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);" />
+          <figcaption style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">Nighthawk v1.5.0 Mode Picker &amp; Predator dark mode&mdash;switchable in one click without editing config text files.</figcaption>
+        </figure>
+
+        <h2>Feature &amp; Benchmark Comparison</h2>
+        <div style="overflow-x: auto; margin: 1.5rem 0;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid rgba(16, 185, 129, 0.4); color: #10b981;">
+                <th style="padding: 0.75rem;">Category</th>
+                <th style="padding: 0.75rem;">SumatraPDF</th>
+                <th style="padding: 0.75rem;">Nighthawk PDF Reader (v1.5.0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Installer Size</td>
+                <td style="padding: 0.75rem; color: #10b981;">14 MB</td>
+                <td style="padding: 0.75rem;">23.2 MB (27.8 MB Portable ZIP)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Idle RAM / 1,000-Page RAM</td>
+                <td style="padding: 0.75rem;">12 MB idle / 62 MB (1,000-page)</td>
+                <td style="padding: 0.75rem;">18 MB idle / 45 MB (1,000-page)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Cold Start (Measured)</td>
+                <td style="padding: 0.75rem;">490 ms</td>
+                <td style="padding: 0.75rem; color: #10b981;">285 ms</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Dark Mode Experience</td>
+                <td style="padding: 0.75rem;">Invert / custom colors via <code>SumatraPDF-settings.txt</code></td>
+                <td style="padding: 0.75rem; color: #10b981;">14 toolbar modes (Predator, Campfire, Smart Invert, etc.)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Rendering &amp; Scrolling</td>
+                <td style="padding: 0.75rem;">GDI+ rendering</td>
+                <td style="padding: 0.75rem; color: #10b981;">Direct2D + HLSL shaders, ahead-of-scroll tile cache</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Annotations &amp; Notes</td>
+                <td style="padding: 0.75rem;">Basic highlight / text notes</td>
+                <td style="padding: 0.75rem; color: #10b981;">Highlight, freehand drawing, collapsible Notes panel</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Supported Formats</td>
+                <td style="padding: 0.75rem; color: #10b981;">PDF, EPUB, MOBI, CBZ/CBR, DjVu, XPS, CHM</td>
+                <td style="padding: 0.75rem;">PDF only</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 0.75rem; font-weight: 600;">Code Signing &amp; License</td>
+                <td style="padding: 0.75rem; color: #10b981;">GPLv3, long-established signed releases</td>
+                <td style="padding: 0.75rem;">Public source; binaries currently unsigned</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Where SumatraPDF Still Wins</h2>
+        <ul>
+          <li><strong>More file formats:</strong> If you read EPUBs, MOBI ebooks, CBZ/CBR comics, or DjVu files alongside PDFs, SumatraPDF handles them all in one app; Nighthawk is strictly a PDF viewer.</li>
+          <li><strong>Smaller idle footprint &amp; binary:</strong> SumatraPDF is 14 MB on disk and idles around 12 MB RAM, with nearly two decades of edge-case maturity and LaTeX SyncTeX workflows.</li>
+          <li><strong>Established SmartScreen trust:</strong> Long-standing signed SumatraPDF releases do not trigger first-run SmartScreen prompts.</li>
+        </ul>
+
+        <h2>Why Pick Nighthawk for PDF Reading</h2>
+        <ul>
+          <li><strong>Instant dark mode switching:</strong> Instead of editing <code>SumatraPDF-settings.txt</code> hex values for <code>TextColor</code> and <code>BackgroundColor</code>, Nighthawk gives you 14 visual profiles&mdash;including <em>Smart Invert</em> (which preserves color saturation in figures) and <em>Campfire</em> / <em>Predator</em>&mdash;directly in the toolbar. See all 14 on the <a href="/dark-mode" style="color: #10b981;">dark mode page</a>.</li>
+          <li><strong>Direct2D tile scrolling &amp; touchpad fidelity:</strong> Smooth proportional scrolling synced to display refresh rate, animated zoom, and aspect-accurate page previews.</li>
+          <li><strong>Freehand drawing &amp; Notes panel:</strong> Mark up diagrams and review notes in a dedicated sidebar; learn more on the <a href="/annotations" style="color: #10b981;">annotations page</a> or inspect our <a href="/benchmarks" style="color: #10b981;">benchmark methodology</a>.</li>
+        </ul>
+
+        <h2>People Also Ask</h2>
+        <h3>Does SumatraPDF have dark mode without editing settings files?</h3>
+        <p>SumatraPDF supports basic theme switching and custom document colors via <code>SumatraPDF-settings.txt</code>. Nighthawk provides 14 ready-to-use color profiles&mdash;including <em>Smart Invert</em>, <em>Campfire</em>, and <em>Predator</em>&mdash;directly from the toolbar Mode Picker with no config editing. See <a href="/pdf-dark-mode-without-inverting-images" style="color: #10b981;">how Smart Invert handles diagrams</a>.</p>
+
+        <h3>Should I choose SumatraPDF or Nighthawk on an old 32-bit PC?</h3>
+        <p>Choose SumatraPDF on 32-bit Windows or if you also open EPUB, MOBI, CBZ/CBR, or DjVu files. On 64-bit Windows 10/11 PCs focused on PDFs, compare <a href="/pdf-reader-for-low-end-pc" style="color: #10b981;">4GB RAM performance</a> between both readers.</p>
       </main>
-      <footer class="site-footer">
-        <nav aria-label="Footer">
-          <div>
-            <strong>Product</strong>
-            <a href="/download">Download for Windows</a>
-            <a href="/release-1-5">Release notes</a>
-            <a href="/dark-mode">Dark modes</a>
-            <a href="/annotations">Annotations</a>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
           </div>
-          <div>
-            <strong>Guides and comparisons</strong>
-            <a href="/benchmarks">Benchmarks</a>
-            <a href="/how-to-fix-pdf-scrolling-lag">PDF scrolling guide</a>
-            <a href="/adobe-acrobat-alternative">Nighthawk vs. Acrobat</a>
-            <a href="/sumatra-pdf-alternative-with-dark-mode">Nighthawk vs. SumatraPDF</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
           </div>
-          <div>
-            <strong>Trust and source</strong>
-            <a href="/security">Security and checksums</a>
-            <a href="/privacy">Privacy</a>
-            <a href="https://github.com/sailin0037/Nighthawk">GitHub repository</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
           </div>
-        </nav>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>

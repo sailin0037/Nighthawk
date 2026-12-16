@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "optimize-images": "node scripts/optimize-images.cjs",
+    "prerender": "node scripts/prerender.cjs",
     "sitemap": "node scripts/generate-sitemap.cjs",
-    "build": "node scripts/optimize-images.cjs && node scripts/generate-sitemap.cjs && vite build",
+    "build": "node scripts/optimize-images.cjs && node scripts/prerender.cjs && node scripts/generate-sitemap.cjs && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -19,6 +20,7 @@
     "vite-plugin-image-optimizer": "*"
   },
   "dependencies": {
+    "googleapis": "^178.1.1",
     "three": "^0.185.1"
   },
   "browserslist": [

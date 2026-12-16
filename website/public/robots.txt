@@ -1,9 +1,7 @@
 User-agent: *
 Allow: /
 
-# Answer Engine Optimization (AEO)
-# Explicitly allow AI crawlers to scrape the site so Nighthawk PDF Reader
-# is cited in ChatGPT, Perplexity, and Google AI Overviews.
+# Allow major search & AI crawlers
 User-agent: GPTBot
 Allow: /
 
@@ -22,24 +20,11 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Bytespider
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: FacebookBot
-Allow: /
-
 User-agent: Amazonbot
 Allow: /
 
-# AI-readable content summary
 Allow: /llms.txt
 Allow: /index.md
-Allow: /auth.md
+Allow: /BENCHMARKS.md
 
 Sitemap: https://www.nighthawkpdfreader.app/sitemap.xml

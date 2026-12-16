@@ -2,13 +2,18 @@
   "skills": [
     {
       "name": "download-pdf-reader",
-      "description": "Download Nighthawk PDF Reader for Windows with hardware-accelerated dark mode.",
+      "description": "Download Nighthawk PDF Reader v1.5.0 for Windows 10 and 11 (64-bit).",
       "url": "https://www.nighthawkpdfreader.app/download"
     },
     {
       "name": "nighthawk-documentation",
-      "description": "Query comprehensive product overview, shader documentation, and LLM text guides.",
+      "description": "Read the canonical LLM knowledge base, 14 reading modes, and v1.5.0 specifications.",
       "url": "https://www.nighthawkpdfreader.app/llms.txt"
+    },
+    {
+      "name": "nighthawk-benchmarks",
+      "description": "Read reproducible Windows PDF reader RAM and cold-start benchmark data.",
+      "url": "https://www.nighthawkpdfreader.app/BENCHMARKS.md"
     }
   ]
 }

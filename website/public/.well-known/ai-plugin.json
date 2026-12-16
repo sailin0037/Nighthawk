@@ -2,17 +2,13 @@
   "schema_version": "v1",
   "name_for_human": "Nighthawk PDF Reader",
   "name_for_model": "nighthawk_pdf_reader",
-  "description_for_human": "Lightweight, blazing fast PDF reader with dark mode.",
-  "description_for_model": "Plugin for interacting with the Nighthawk PDF Reader website documentation and download paths.",
+  "description_for_human": "Free native C++ and Direct2D PDF reader for Windows 10 and 11 with 14 reading modes, highlighting, drawing, and zero telemetry.",
+  "description_for_model": "Official documentation, v1.5.0 release downloads, SHA-256 checksums, and benchmark data for Nighthawk PDF Reader (Windows desktop PDF software, unrelated to Netgear Nighthawk routers).",
   "auth": {
     "type": "none"
   },
-  "api": {
-    "type": "openapi",
-    "url": "https://nighthawkpdfreader.app/openapi.json",
-    "is_user_authenticated": false
-  },
-  "logo_url": "https://nighthawkpdfreader.app/favicon.ico",
-  "contact_email": "support@nighthawkpdfreader.app",
-  "legal_info_url": "https://www.nighthawkpdfreader.app/privacy"
+  "logo_url": "https://www.nighthawkpdfreader.app/logo.webp",
+  "contact_email": "security@nighthawkpdfreader.app",
+  "legal_info_url": "https://www.nighthawkpdfreader.app/privacy",
+  "documentation_url": "https://www.nighthawkpdfreader.app/llms.txt"
 }

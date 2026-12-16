@@ -1,4 +1,6 @@
 {
-  "bot_auth_enabled": true,
-  "required_headers": ["Signature", "Signature-Input"]
+  "bot_auth_enabled": false,
+  "public_crawlers_allowed": true,
+  "llms_txt": "https://www.nighthawkpdfreader.app/llms.txt",
+  "sitemap": "https://www.nighthawkpdfreader.app/sitemap.xml"
 }

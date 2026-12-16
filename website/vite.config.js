@@ -7,7 +7,7 @@ import viteCompression from 'vite-plugin-compression';
 const currentDir = process.cwd();
 
 // Dynamically grab all HTML files so we never forget to add a new page to the build
-const htmlFiles = fs.readdirSync(currentDir).filter(file => file.endsWith('.html'));
+const htmlFiles = fs.readdirSync(currentDir).filter(file => file.endsWith('.html') && file !== 'SEO-REPORT.html');
 const input = {};
 htmlFiles.forEach(file => {
   const name = file.replace('.html', '');
@@ -33,8 +33,6 @@ export default defineConfig({
     })
   ],
   build: {
-    outDir: resolve(currentDir, '../dist'),
-    emptyOutDir: true,
     target: 'esnext',
     rollupOptions: {
       input

@@ -1,4 +1,13 @@
 {
   "webmcp_version": "1.0",
-  "tools": []
+  "tools": [
+    {
+      "name": "download_pdf_reader",
+      "description": "Download the Nighthawk PDF Reader v1.5.0 Windows x64 installer (23.2 MB) or portable ZIP (27.8 MB)."
+    },
+    {
+      "name": "get_documentation",
+      "description": "Fetch Nighthawk PDF Reader documentation from https://www.nighthawkpdfreader.app/llms.txt and https://www.nighthawkpdfreader.app/index.md."
+    }
+  ]
 }

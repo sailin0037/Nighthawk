@@ -1,101 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dark Mode PDF Reader for Windows | Nighthawk</title>
-    <meta name="description" content="Read PDFs in dark mode on Windows using Nighthawk&#x27;s built-in palettes. Preview Predator mode and see the text-edge fix included in Nighthawk v1.5.0." />
-    <link rel="canonical" href="https://www.nighthawkpdfreader.app/dark-mode" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Nighthawk PDF Reader" />
-    <meta property="og:title" content="Dark Mode PDF Reader for Windows | Nighthawk" />
-    <meta property="og:description" content="Read PDFs in dark mode on Windows using Nighthawk&#x27;s built-in palettes. Preview Predator mode and see the text-edge fix included in Nighthawk v1.5.0." />
-    <meta property="og:url" content="https://www.nighthawkpdfreader.app/dark-mode" />
-    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
-    <meta property="og:image:alt" content="Nighthawk PDF Reader for Windows" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Dark Mode PDF Reader for Windows | Nighthawk" />
-    <meta name="twitter:description" content="Read PDFs in dark mode on Windows using Nighthawk&#x27;s built-in palettes. Preview Predator mode and see the text-edge fix included in Nighthawk v1.5.0." />
-    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <title>14 PDF Dark &amp; Biological Reading Modes | Nighthawk PDF</title>
+    <meta name="description" content="Explore all 14 reading modes in Nighthawk PDF Reader for Windows, including Predator, Campfire, Twilight, and Smart Invert HLSL color preservation." />
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="apple-touch-icon" href="/logo.webp" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.nighthawkpdfreader.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Read PDFs in dark mode on Windows",
-          "item": "https://www.nighthawkpdfreader.app/dark-mode"
-        }
-      ]
-    }
-    </script>
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/dark-mode" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="14 PDF Dark & Biological Reading Modes | Nighthawk PDF" />
+    <meta property="og:description" content="See how Nighthawk's HLSL shaders render dark PDFs&mdash;including Predator, Campfire, Twilight, and Smart Invert&mdash;without wrecking readability." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/dark-mode" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="14 PDF Dark & Biological Reading Modes | Nighthawk PDF" />
+    <meta name="twitter:description" content="Explore all 14 Windows PDF reading modes in Nighthawk v1.5.0." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
+    <link rel="preload" href="/nighthawk-predator-dark-mode-windows.webp" as="image" type="image/webp" />
   </head>
-  <body data-page="dark-mode">
+  <body>
+    <canvas id="webgl-canvas"></canvas>
     <div class="site-wrapper">
       <header class="header">
-        <a href="/" class="logo">Nighthawk</a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
           <a href="/benchmarks">Benchmarks</a>
-          <a href="/dark-mode">Dark Mode</a>
+          <a href="/dark-mode" style="color: #10b981; font-weight: 600;">Dark Mode</a>
           <a href="/annotations">Annotations</a>
           <a href="/security">Security</a>
-          <a href="/release-1-5">What's New</a>
         </nav>
         <div class="header-actions">
-          <a href="/download" class="btn btn-white">Download</a>
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download v1.5.0 &rsaquo;</a>
         </div>
       </header>
-      <main class="document-article">
-        <article>
-          <header class="document-heading">
-            <h1>Read PDFs in dark mode on Windows</h1>
-            <p class="document-lead">Nighthawk's reading presets change the page palette inside the reader. Open a PDF and use the reading mode picker to switch palettes while you read.</p>
-          </header>
-          <figure>
-            <img src="/real-predator.png" alt="A PDF displayed in Nighthawk's Predator reading mode" width="3832" height="2036" loading="lazy" decoding="async" />
-            <figcaption>Nighthawk displaying a PDF in Predator mode.</figcaption>
+
+      <main class="prose">
+        <h1>PDF Dark Mode &amp; 14 Reading Modes for Windows</h1>
+        <p>Most PDF viewers only darken their toolbar while leaving white document pages glaring at 100% brightness&mdash;or apply a naive RGB negative that turns photos and diagrams inside-out. Nighthawk includes <strong>14 hardware-accelerated reading modes</strong> (10 biological profiles and 4 classic modes) powered by Direct2D and HLSL shaders.</p>
+
+        <h2>Real Comparison: Original vs. Predator Mode</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+          <figure style="margin: 0;">
+            <img src="/nighthawk-normal-mode-windows.webp" alt="Nighthawk PDF Reader showing a document in Original light mode on Windows 11" width="1600" height="847" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);" />
+            <figcaption style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">Original mode: unmodified PDF colors on a neutral viewer canvas.</figcaption>
           </figure>
-          <h2>Switch back to the original colors</h2>
-          <p>Choose the normal preset when reviewing a chart or image whose original colors matter. For dark reading, select the palette you prefer in the mode picker.</p>
-          <h2>Text stays in the selected palette</h2>
-          <p>Version 1.5.0 fixes bright text outlines that could briefly appear during scrolling. The fix covers all 14 reading modes. See the <a href="/release-1-5">release notes</a> for the other rendering changes.</p>
-        </article>
+          <figure style="margin: 0;">
+            <img src="/nighthawk-predator-dark-mode-windows.webp" alt="Nighthawk PDF Reader showing the same PDF in Predator dark mode on Windows 11" width="1600" height="850" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);" />
+            <figcaption style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">Predator mode: pure black OLED canvas with crimson text and chrome.</figcaption>
+          </figure>
+        </div>
+
+        <h2>How Images and Diagrams Behave Across Modes</h2>
+        <p>Be aware of how different modes treat embedded photos, charts, and equations:</p>
+        <ul>
+          <li><strong>Smart Invert:</strong> Uses an HLSL luminance threshold (<code>lum &gt; 0.65</code>) to map bright paper to dark charcoal while preserving the saturation of non-neutral colors&mdash;keeping colored figures, syntax-highlighted code, and charts readable without full negative inversion.</li>
+          <li><strong>Biological Modes (Predator, Campfire, Twilight, Synapse, etc.):</strong> Remap both the page and the entire window chrome (toolbar, title bar, status bar) into a unified color palette tailored for darkness or low-glare daylight. Because page content maps into the profile palette, full-color photos take on that profile's tint.</li>
+          <li><strong>Full Invert, Sepia &amp; Original:</strong> Classic mathematical inversion (<code>1.0 - linearColor</code>), warm sepia toning, or unmodified original colors when you need exact print color proofing.</li>
+        </ul>
+
+        <h2>All 14 Built-In Reading Modes (v1.5.0)</h2>
+        <div style="overflow-x: auto; margin: 1.5rem 0;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid rgba(16, 185, 129, 0.4); color: #10b981;">
+                <th style="padding: 0.65rem;">Mode</th>
+                <th style="padding: 0.65rem;">Type</th>
+                <th style="padding: 0.65rem;">Page Palette &amp; Intended Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Predator</strong></td><td style="padding: 0.65rem;">Dark (Bio)</td><td style="padding: 0.65rem;">Pure black (<code>#000000</code>) page &amp; crimson (<code>#CC3333</code>) text for total darkness.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Campfire</strong></td><td style="padding: 0.65rem;">Dark (Bio)</td><td style="padding: 0.65rem;">Deep espresso (<code>#1C1410</code>) &amp; warm amber (<code>#D4A96A</code>) text for low blue-light night reading.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Twilight</strong></td><td style="padding: 0.65rem;">Dark (Bio)</td><td style="padding: 0.65rem;">Slate-blue (<code>#1E2A3A</code>) &amp; cream (<code>#F0D9B5</code>) text for evening wind-down.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Synapse</strong></td><td style="padding: 0.65rem;">Dark (Bio)</td><td style="padding: 0.65rem;">Dark charcoal (<code>#2A2520</code>) &amp; bright ivory (<code>#F5F0E8</code>) text for high-contrast focus.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Forest</strong></td><td style="padding: 0.65rem;">Light (Bio)</td><td style="padding: 0.65rem;">Soft sage paper (<code>#E8F0E4</code>) &amp; dark green text for calm daytime focus.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Savanna</strong></td><td style="padding: 0.65rem;">Light (Bio)</td><td style="padding: 0.65rem;">Warm cream (<code>#FDF6E3</code>) &amp; dark brown text for long textbook study.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Autumn</strong></td><td style="padding: 0.65rem;">Light (Bio)</td><td style="padding: 0.65rem;">Warm parchment (<code>#F5E6D3</code>) &amp; espresso text for a book-like paper feel.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Ocean</strong></td><td style="padding: 0.65rem;">Light (Bio)</td><td style="padding: 0.65rem;">Cool mist paper (<code>#E8EEF2</code>) &amp; navy text.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Glacier</strong></td><td style="padding: 0.65rem;">Light (Bio)</td><td style="padding: 0.65rem;">Crisp ice-tinted paper (<code>#F0F4F8</code>) &amp; deep slate text.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Hunter</strong></td><td style="padding: 0.65rem;">Light (Bio)</td><td style="padding: 0.65rem;">Warm off-white (<code>#F5F0EB</code>) &amp; dark burgundy text.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Smart Invert</strong></td><td style="padding: 0.65rem;">Dark (Shader)</td><td style="padding: 0.65rem;">Dark charcoal paper with saturation-preserving color mapping for charts and photos.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Full Invert</strong></td><td style="padding: 0.65rem;">Dark (Classic)</td><td style="padding: 0.65rem;">Direct mathematical color inversion on pure black.</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><strong>Sepia</strong></td><td style="padding: 0.65rem;">Light (Classic)</td><td style="padding: 0.65rem;">Adjustable warm sepia photo filter.</td></tr>
+              <tr><td style="padding: 0.65rem;"><strong>Original</strong></td><td style="padding: 0.65rem;">Light (Default)</td><td style="padding: 0.65rem;">Unmodified PDF colors for print/design verification.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Switch Modes &amp; Adjust Render Quality</h2>
+        <ol>
+          <li><a href="/download" style="color: #10b981;">Download Nighthawk v1.5.0</a> and open any PDF.</li>
+          <li>Click the <strong>Mode Picker</strong> in the top toolbar to preview and switch among all 14 modes immediately. In v1.5.0, text edges stay crisp within the active palette even while scrolling fast.</li>
+          <li>Press <strong>F11</strong> for edge-to-edge fullscreen reading, and adjust <strong>Settings &rarr; PDF render resolution</strong> (50%, 75%, 100%, 125%, or 150%) if you read high-DPI scans on a 4K display.</li>
+        </ol>
+
+        <h2>People Also Ask</h2>
+        <h3>How do I read a PDF in dark mode without ruining images?</h3>
+        <p>Select <strong>Smart Invert</strong> in Nighthawk's Mode Picker. Its HLSL shader darkens bright paper backgrounds while preserving chromatic saturation on colored charts and graphics. Read the full shader breakdown in our <a href="/pdf-dark-mode-without-inverting-images" style="color: #10b981;">PDF dark mode without inverting images guide</a>.</p>
+
+        <h3>Which PDF dark mode has the lowest eye strain at night?</h3>
+        <p><strong>Campfire</strong> (deep espresso background with warm amber text) eliminates harsh blue glare, while <strong>Predator</strong> uses pure <code>#000000</code> black for OLED panels in completely dark rooms.</p>
       </main>
-      <footer class="site-footer">
-        <nav aria-label="Footer">
-          <div>
-            <strong>Product</strong>
-            <a href="/download">Download for Windows</a>
-            <a href="/release-1-5">Release notes</a>
-            <a href="/dark-mode">Dark modes</a>
-            <a href="/annotations">Annotations</a>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
           </div>
-          <div>
-            <strong>Guides and comparisons</strong>
-            <a href="/benchmarks">Benchmarks</a>
-            <a href="/how-to-fix-pdf-scrolling-lag">PDF scrolling guide</a>
-            <a href="/adobe-acrobat-alternative">Nighthawk vs. Acrobat</a>
-            <a href="/sumatra-pdf-alternative-with-dark-mode">Nighthawk vs. SumatraPDF</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
           </div>
-          <div>
-            <strong>Trust and source</strong>
-            <a href="/security">Security and checksums</a>
-            <a href="/privacy">Privacy</a>
-            <a href="https://github.com/sailin0037/Nighthawk">GitHub repository</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
           </div>
-        </nav>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>

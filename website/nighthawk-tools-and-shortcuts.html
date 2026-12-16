@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nighthawk PDF Reader Tools, Command Palette &amp; Shortcuts</title>
+    <meta name="description" content="Complete reference for Nighthawk PDF Reader v1.5.0 tools and shortcuts: Command Palette (Ctrl+K), Notes export (Ctrl+Shift+E), bookmarks, zoom, and render resolution." />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="apple-touch-icon" href="/logo.webp" />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/nighthawk-tools-and-shortcuts" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Nighthawk PDF Reader Tools, Command Palette & Shortcuts" />
+    <meta property="og:description" content="Every tool, panel, setting, and keyboard shortcut built into Nighthawk PDF Reader v1.5.0 for Windows." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/nighthawk-tools-and-shortcuts" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nighthawk PDF Reader Tools, Command Palette & Shortcuts" />
+    <meta name="twitter:description" content="Complete v1.5.0 tools, panels, render settings, and keyboard shortcuts guide for Nighthawk PDF Reader." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <link rel="preload" href="/nighthawk-normal-mode-windows.webp" as="image" type="image/webp" />
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+    <div class="site-wrapper">
+      <header class="header">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
+          <a href="/benchmarks">Benchmarks</a>
+          <a href="/dark-mode">Dark Mode</a>
+          <a href="/annotations">Annotations</a>
+          <a href="/security">Security</a>
+        </nav>
+        <div class="header-actions">
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download v1.5.0 &rsaquo;</a>
+        </div>
+      </header>
+
+      <main class="prose">
+        <h1>Nighthawk PDF Reader v1.5.0 Tools &amp; Shortcuts</h1>
+        <p><strong>Direct overview:</strong> Nighthawk PDF Reader packs a focused native Windows workspace built around five modules: the <strong>Direct2D Page Viewer</strong>, the <strong>14-Mode Picker</strong>, a tabbed <strong>Sidebar</strong> (page previews, bookmarks, full-text search), a collapsible <strong>Notes &amp; Markup Panel</strong>, and a fuzzy <strong>Command Palette</strong> (<code>Ctrl+K</code>) with recent-file search.</p>
+
+        <h2>1. Workspace Panels &amp; Core Tools</h2>
+        <ul>
+          <li><strong>Command Palette (<code>Ctrl+K</code>):</strong> Launch commands instantly or type <code>recent:</code> to jump back into recently opened PDFs without reaching for menus.</li>
+          <li><strong>Sidebar (Pages, Bookmarks, Search):</strong> Switch tabs to scan aspect-accurate page thumbnails, toggle page bookmarks (<code>Ctrl+Shift+B</code>), or run instant text search (<code>Ctrl+F</code>).</li>
+          <li><strong>Notes Panel (<code>Ctrl+Shift+N</code>):</strong> Attach typed notes to the active page, jump straight to any note&#39;s page, save notes and bookmarks (<code>Ctrl+S</code>), or export all notes to a plain <code>.txt</code> file (<code>Ctrl+Shift+E</code>).</li>
+          <li><strong>Highlighter &amp; Freehand Pen:</strong> Mark text selections or draw directly on pages using mouse or pen input. See <a href="/annotations" style="color: #10b981;">annotation storage details</a>.</li>
+          <li><strong>Mode Picker:</strong> Switch among all <a href="/dark-mode" style="color: #10b981;">14 reading modes</a> (10 biological profiles plus Smart Invert, Full Invert, Sepia, and Original) with synchronized toolbar and canvas themes.</li>
+          <li><strong>PDF Render Resolution Setting:</strong> Under <strong>Settings &rarr; PDF render resolution</strong> (or via the Command Palette), choose <code>50%</code>, <code>75%</code>, <code>100%</code>, <code>125%</code>, or <code>150%</code>—applied immediately and persisted across restarts.</li>
+        </ul>
+
+        <h2>2. Verified Keyboard Shortcuts (v1.5.0)</h2>
+        <div style="overflow-x: auto; margin: 1.5rem 0;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid rgba(16, 185, 129, 0.4); color: #10b981;">
+                <th style="padding: 0.65rem;">Shortcut</th>
+                <th style="padding: 0.65rem;">Command / Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + K</code></td><td style="padding: 0.65rem;">Open or close Command Palette (also supports <code>recent:</code> file search)</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + O</code></td><td style="padding: 0.65rem;">Open a local PDF document</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + F</code></td><td style="padding: 0.65rem;">Open Sidebar and focus full-document text search</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + D</code></td><td style="padding: 0.65rem;">Cycle through all 14 reading modes</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + B</code></td><td style="padding: 0.65rem;">Show or hide Sidebar (Fit Width auto-expands when closed)</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + Shift + B</code></td><td style="padding: 0.65rem;">Toggle bookmark on the current page</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + Shift + N</code></td><td style="padding: 0.65rem;">Create a new note on the current page and show Notes panel</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + S</code></td><td style="padding: 0.65rem;">Save notes and bookmarks for the active PDF</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + Shift + E</code></td><td style="padding: 0.65rem;">Export all notes to a standalone <code>.txt</code> file</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + 0</code></td><td style="padding: 0.65rem;">Fit page to window width (persisted across restarts)</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + +</code> / <code>Ctrl + -</code></td><td style="padding: 0.65rem;">Animated zoom in / zoom out (also supports <code>Ctrl + Wheel</code>)</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>PgDn</code> / <code>PgUp</code></td><td style="padding: 0.65rem;">Jump to next / previous page</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.65rem;"><code>Ctrl + C</code> / <code>Ctrl + V</code></td><td style="padding: 0.65rem;">Copy selected PDF text / paste into Notes or Search</td></tr>
+              <tr><td style="padding: 0.65rem;"><code>F11</code></td><td style="padding: 0.65rem;">Toggle edge-to-edge monitor fullscreen (restores layout on exit)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>People Also Ask</h2>
+        <h3>Can I export my PDF reading notes from Nighthawk as plain text?</h3>
+        <p>Yes. Press <code>Ctrl+Shift+E</code> or click the Export action inside the Notes panel to export all saved notes for the active document into a clean <code>.txt</code> file.</p>
+
+        <h3>Does Nighthawk remember my zoom mode and last page when I reopen a file?</h3>
+        <p>Yes. Starting in v1.5.0, Nighthawk remembers both your reading position and whether you left the viewer in Fit Width or a manual zoom percentage across restarts. Ready to try it? <a href="/download" style="color: #10b981;">Download Nighthawk v1.5.0</a>.</p>
+      </main>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
+          </div>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

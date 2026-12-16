@@ -1,107 +1,218 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nighthawk PDF Reader Security &amp; SHA-256 Checksums</title>
-    <meta name="description" content="Verify the Nighthawk PDF Reader v1.5.0 installer or portable ZIP with official SHA-256 checksums, and learn what to expect from Windows SmartScreen." />
-    <link rel="canonical" href="https://www.nighthawkpdfreader.app/security" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Nighthawk PDF Reader" />
-    <meta property="og:title" content="Nighthawk PDF Reader Security &amp; SHA-256 Checksums" />
-    <meta property="og:description" content="Verify the Nighthawk PDF Reader v1.5.0 installer or portable ZIP with official SHA-256 checksums, and learn what to expect from Windows SmartScreen." />
-    <meta property="og:url" content="https://www.nighthawkpdfreader.app/security" />
-    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
-    <meta property="og:image:alt" content="Nighthawk PDF Reader for Windows" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nighthawk PDF Reader Security &amp; SHA-256 Checksums" />
-    <meta name="twitter:description" content="Verify the Nighthawk PDF Reader v1.5.0 installer or portable ZIP with official SHA-256 checksums, and learn what to expect from Windows SmartScreen." />
-    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <title>Security, SHA-256 Hashes &amp; Verification | Nighthawk PDF</title>
+    <meta name="description" content="Verify Nighthawk PDF Reader v1.5.0 with official SHA-256 checksums, Windows SmartScreen verification steps, zero-egress audit, and threat model." />
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="apple-touch-icon" href="/logo.webp" />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/security" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Security, SHA-256 Hashes & Verification | Nighthawk PDF" />
+    <meta property="og:description" content="Official v1.5.0 SHA-256 checksums, Windows SmartScreen verification steps, zero-network guarantee, and honest threat model." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/security" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Security, SHA-256 Hashes & Verification | Nighthawk PDF" />
+    <meta name="twitter:description" content="Official v1.5.0 SHA-256 checksums, SmartScreen verification guide, and zero-egress architecture." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+      "@graph": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.nighthawkpdfreader.app/"
+          "@type": "WebPage",
+          "@id": "https://www.nighthawkpdfreader.app/security#webpage",
+          "url": "https://www.nighthawkpdfreader.app/security",
+          "name": "Security, SHA-256 Hashes & Verification | Nighthawk PDF",
+          "description": "Official v1.5.0 SHA-256 checksums, SmartScreen verification steps, and zero-telemetry proof for Nighthawk PDF Reader."
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Verify your Nighthawk download",
-          "item": "https://www.nighthawkpdfreader.app/security"
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.nighthawkpdfreader.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Security & Verification",
+              "item": "https://www.nighthawkpdfreader.app/security"
+            }
+          ]
         }
       ]
     }
     </script>
+    <link rel="preload" href="/nighthawk.webp" as="image" type="image/webp" />
   </head>
-  <body data-page="security">
+  <body>
+    <canvas id="webgl-canvas"></canvas>
     <div class="site-wrapper">
       <header class="header">
-        <a href="/" class="logo">Nighthawk</a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
           <a href="/benchmarks">Benchmarks</a>
           <a href="/dark-mode">Dark Mode</a>
           <a href="/annotations">Annotations</a>
-          <a href="/security">Security</a>
-          <a href="/release-1-5">What's New</a>
+          <a href="/security" style="color: #10b981; font-weight: 600;">Security</a>
         </nav>
         <div class="header-actions">
-          <a href="/download" class="btn btn-white">Download</a>
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download Setup &rsaquo;</a>
         </div>
       </header>
-      <main class="document-article">
-        <article>
-          <header class="document-heading">
-            <h1>Verify your Nighthawk download</h1>
-            <p class="document-lead">Get Nighthawk from the <a href="/download">official download page</a> or the <a href="https://github.com/sailin0037/Nighthawk/releases/tag/v1.5.0">v1.5.0 release on GitHub</a>. The release includes a <a href="https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/SHA256SUMS.txt">SHA256SUMS.txt file</a> for both packages.</p>
-          </header>
-          <h2 id="hashes">SHA-256 checksums for v1.5.0</h2>
-          <dl class="download-hashes">
-            <dt>Nighthawk-Setup.exe</dt>
-            <dd><code>620a5c93d89a236c73fda9307a511e3339a8ef8141c2151c2cc37809b91f5da7</code></dd>
-            <dt>Nighthawk-Windows-Portable.zip</dt>
-            <dd><code>2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84</code></dd>
-          </dl>
-          <p>Open PowerShell in your Downloads folder and run the command for the file you downloaded. Compare the reported hash with the published value before opening the file.</p>
-          <pre><code>Get-FileHash .\Nighthawk-Setup.exe -Algorithm SHA256
-Get-FileHash .\Nighthawk-Windows-Portable.zip -Algorithm SHA256</code></pre>
-          <h2>Windows SmartScreen</h2>
-          <p>The v1.5.0 binaries are unsigned, so Windows may show a SmartScreen warning. A matching checksum confirms that the file matches the published release. Keep Windows security protections enabled and follow your organization's policy for unsigned apps.</p>
-          <h2>Source and build instructions</h2>
-          <p>The Windows source and <a href="https://github.com/sailin0037/Nighthawk/tree/main/app#readme">build instructions</a> are available on GitHub. See <a href="/privacy">how Nighthawk handles documents</a>.</p>
+
+      <main>
+        <section class="hero-cinematic" style="min-height: 58vh; padding-top: 8.5rem;">
+          <div class="hero-left">
+            <h1 style="font-size: 3rem; line-height: 1.15;">Security &amp;<br/>Binary<br/><span style="background: linear-gradient(to right, #10b981, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Verification</span></h1>
+            <div class="hero-buttons" style="margin-top: 1.5rem;">
+              <a href="#hashes" class="btn btn-white">View v1.5.0 Hashes &rsaquo;</a>
+              <a href="https://github.com/sailin0037/Nighthawk" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Source</a>
+            </div>
+          </div>
+          <div class="hero-center" style="margin-top: 3.5rem;">
+            <img src="/nighthawk.webp" alt="Nighthawk PDF Reader security and checksum verification" class="floating-asset" style="max-width: 520px;" width="1024" height="1024" fetchpriority="high" />
+          </div>
+          <div class="hero-right">
+            <p>Verify every binary with official v1.5.0 SHA-256 checksums, inspect our public C++ source code, and test Nighthawk's zero-network behavior directly on your machine.</p>
+          </div>
+        </section>
+
+        <section class="features" style="margin-top: 2rem;">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Zero Outbound Connections</h3>
+            <p>Nighthawk opens and renders local PDFs without cloud sync, crash-reporting pings, or background update daemons.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Public C++ Source</h3>
+            <p>Inspect the full Windows source code, CMake build steps, vcpkg dependencies, and Inno Setup script in our public GitHub repository.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Published SHA-256 Sums</h3>
+            <p>Every GitHub release includes a <code>SHA256SUMS.txt</code> manifest so you can confirm byte-for-byte file integrity before running.</p>
+          </div>
+        </section>
+
+        <article class="prose seo-content" id="hashes" style="margin-top: 3rem;">
+          <h2>1. Official v1.5.0 SHA-256 Checksums</h2>
+          <p>Always compare your downloaded file against the official <a href="https://github.com/sailin0037/Nighthawk/releases/download/v1.5.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" style="color: #10b981;">v1.5.0 SHA256SUMS.txt</a> manifest on GitHub Releases.</p>
+
+          <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace;">
+            <p style="color: #10b981; font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem;">Nighthawk-Setup.exe (v1.5.0 &mdash; Windows x64 Installer, 23.2 MB)</p>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.25rem;">SHA-256:</p>
+            <p style="background: rgba(255, 255, 255, 0.05); padding: 0.6rem; border-radius: 6px; word-break: break-all; color: #ffffff; font-size: 0.85rem;">
+              620a5c93d89a236c73fda9307a511e3339a8ef8141c2151c2cc37809b91f5da7
+            </p>
+            <p style="margin-top: 1rem;"><a href="https://www.virustotal.com/gui/file/620a5c93d89a236c73fda9307a511e3339a8ef8141c2151c2cc37809b91f5da7" target="_blank" rel="noopener noreferrer" style="color: #10b981;">Check hash on VirusTotal &rsaquo;</a></p>
+          </div>
+
+          <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace;">
+            <p style="color: #10b981; font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem;">Nighthawk-Windows-Portable.zip (v1.5.0 &mdash; Portable Archive, 27.8 MB)</p>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.25rem;">SHA-256:</p>
+            <p style="background: rgba(255, 255, 255, 0.05); padding: 0.6rem; border-radius: 6px; word-break: break-all; color: #ffffff; font-size: 0.85rem;">
+              2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84
+            </p>
+            <p style="margin-top: 1rem;"><a href="https://www.virustotal.com/gui/file/2aeeda1ec613b26aef52f7ba4691195e1ba30a447dda28660a0f9c402c7d2d84" target="_blank" rel="noopener noreferrer" style="color: #10b981;">Check hash on VirusTotal &rsaquo;</a></p>
+          </div>
+
+          <h3>Verify with PowerShell</h3>
+          <p>Open Windows PowerShell in your Downloads folder and run:</p>
+          <pre style="background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 1rem; color: #58a6ff; overflow-x: auto;"><code>Get-FileHash Nighthawk-Setup.exe -Algorithm SHA256
+Get-FileHash Nighthawk-Windows-Portable.zip -Algorithm SHA256</code></pre>
+
+          <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 2.5rem 0;" />
+
+          <h2 id="smartscreen">2. Verifying Your Download &amp; Windows SmartScreen FAQ</h2>
+          <p><strong>Why can Windows SmartScreen appear on first launch?</strong> Nighthawk v1.5.0 binaries are currently <strong>unsigned</strong>. Microsoft Defender SmartScreen displays an unrecognized-app prompt whenever an unsigned executable has not yet accumulated broad download reputation&mdash;even when it is completely clean.</p>
+          <ol>
+            <li>Download only from <a href="https://github.com/sailin0037/Nighthawk/releases" target="_blank" rel="noopener noreferrer" style="color: #10b981;">github.com/sailin0037/Nighthawk/releases</a>.</li>
+            <li>Run <code>Get-FileHash</code> in PowerShell and confirm the SHA-256 matches Section 1 above.</li>
+            <li>Inspect the VirusTotal link above or upload the binary yourself if you want a fresh multi-engine scan.</li>
+            <li>Once verified, click <strong>More info</strong> &rarr; <strong>Run anyway</strong> on the SmartScreen prompt, or build directly from source using CMake and vcpkg via the <a href="https://github.com/sailin0037/Nighthawk/blob/main/app/README.md" target="_blank" rel="noopener noreferrer" style="color: #10b981;">Windows build instructions</a>.</li>
+          </ol>
+          <p><strong>Code signing roadmap:</strong> Once repository licensing is finalized, we plan to apply for free open-source code signing (such as SignPath Foundation) so future signed builds build SmartScreen reputation automatically.</p>
+
+          <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 2.5rem 0;" />
+
+          <h2>3. Zero-Network Behavior &amp; Self-Audit</h2>
+          <p>You can verify that Nighthawk sends no telemetry while reading a PDF:</p>
+          <ul>
+            <li>Open a PDF in Nighthawk, then run <code>netstat -b</code> in an elevated Command Prompt or filter by <code>Nighthawk.exe</code> in Windows Resource Monitor / Sysinternals TCPView.</li>
+            <li>You will see zero outbound TCP/UDP sockets, zero update checks, and zero analytics traffic.</li>
+          </ul>
+
+          <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 2.5rem 0;" />
+
+          <h2>4. Honest Threat Model</h2>
+          <p><strong>What Nighthawk prevents:</strong> Cloud document exposure, account tracking, and telemetry leaks&mdash;because document reading stays local on your machine.</p>
+          <p><strong>What Nighthawk does not provide:</strong> Nighthawk is not a hardware-isolated sandbox or enterprise DRM container. If you regularly open untrusted, potentially weaponized PDFs from unknown external senders, open them inside a virtual machine or Windows Sandbox.</p>
+
+          <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 2.5rem 0;" />
+
+          <h2>5. Release Changelog &amp; Disclosure</h2>
+          <div style="background: rgba(255, 255, 255, 0.02); border-left: 3px solid #10b981; padding: 1rem 1.5rem; margin: 1.5rem 0;">
+            <h4 style="color: #ffffff; margin-bottom: 0.5rem;">v1.5.0 (December 14, 2026)</h4>
+            <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; color: #94a3b8;">
+              <li>Idle render workers sleep when stationary so open PDFs do not keep CPU cores busy.</li>
+              <li>Installer registers Nighthawk in Windows <em>Open with</em> for PDFs while preserving your current default viewer.</li>
+              <li>Proportional high-resolution touchpad scrolling, finer wheel steps, and display-frame-synced scrolling where supported.</li>
+              <li>Cached page-tile zoom animations, ahead-of-scroll tile preloading, aspect-accurate page previews, F11 edge-to-edge fullscreen, and configurable render resolution (50%&ndash;150%).</li>
+              <li>Text edge color fidelity verified across Predator and all 13 other reading modes.</li>
+            </ul>
+          </div>
+          <p>To report a parsing bug or security issue, open an issue or security advisory on <a href="https://github.com/sailin0037/Nighthawk" target="_blank" rel="noopener noreferrer" style="color: #10b981;">github.com/sailin0037/Nighthawk</a> or email <code>security@nighthawkpdfreader.app</code>.</p>
         </article>
       </main>
-      <footer class="site-footer">
-        <nav aria-label="Footer">
-          <div>
-            <strong>Product</strong>
-            <a href="/download">Download for Windows</a>
-            <a href="/release-1-5">Release notes</a>
-            <a href="/dark-mode">Dark modes</a>
-            <a href="/annotations">Annotations</a>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
           </div>
-          <div>
-            <strong>Guides and comparisons</strong>
-            <a href="/benchmarks">Benchmarks</a>
-            <a href="/how-to-fix-pdf-scrolling-lag">PDF scrolling guide</a>
-            <a href="/adobe-acrobat-alternative">Nighthawk vs. Acrobat</a>
-            <a href="/sumatra-pdf-alternative-with-dark-mode">Nighthawk vs. SumatraPDF</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
           </div>
-          <div>
-            <strong>Trust and source</strong>
-            <a href="/security">Security and checksums</a>
-            <a href="/privacy">Privacy</a>
-            <a href="https://github.com/sailin0037/Nighthawk">GitHub repository</a>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
           </div>
-        </nav>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>

@@ -2,22 +2,30 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Nighthawk PDF Reader",
+    "url": "https://www.nighthawkpdfreader.app/",
     "documentation": "https://www.nighthawkpdfreader.app/llms.txt"
   },
   "entries": [
     {
-      "identifier": "urn:air:nighthawkpdfreader.app:mcp:server",
-      "displayName": "Nighthawk PDF Reader MCP Server",
-      "type": "application/mcp-server+json",
-      "url": "https://nighthawkpdfreader.app/mcp",
-      "description": "Model Context Protocol server for Nighthawk PDF Reader."
+      "identifier": "urn:air:nighthawkpdfreader.app:doc:llms",
+      "displayName": "Nighthawk PDF Reader LLM Reference",
+      "type": "text/markdown",
+      "url": "https://www.nighthawkpdfreader.app/llms.txt",
+      "description": "Canonical AI-readable specification, v1.5.0 tools, 14 reading modes, SHA-256 hashes, and guides."
     },
     {
-      "identifier": "urn:air:nighthawkpdfreader.app:agent:a2a",
-      "displayName": "Nighthawk PDF Reader A2A Agent",
-      "type": "application/json",
-      "url": "https://nighthawkpdfreader.app/.well-known/agent-card.json",
-      "description": "A2A Agent Card for agent-to-agent collaboration."
+      "identifier": "urn:air:nighthawkpdfreader.app:doc:benchmarks",
+      "displayName": "Nighthawk PDF Reader 2026 Benchmarks",
+      "type": "text/markdown",
+      "url": "https://www.nighthawkpdfreader.app/BENCHMARKS.md",
+      "description": "Reproducible Windows 11 PDF reader performance data."
+    },
+    {
+      "identifier": "urn:air:nighthawkpdfreader.app:sitemap",
+      "displayName": "Nighthawk PDF Reader Sitemap",
+      "type": "application/xml",
+      "url": "https://www.nighthawkpdfreader.app/sitemap.xml",
+      "description": "Canonical URLs for Nighthawk PDF Reader."
     }
   ]
 }

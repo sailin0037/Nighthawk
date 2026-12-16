@@ -1,17 +1,18 @@
 /*
   Vary: Accept
-  Link: </.well-known/api-catalog>; rel="api-catalog"
   Link: </llms.txt>; rel="alternate"; type="text/markdown"
   Link: </index.md>; rel="alternate"; type="text/markdown"
-  Link: </auth.md>; rel="auth"
-  Link: </.well-known/oauth-protected-resource>; rel="oauth-protected-resource"
-  Link: </.well-known/oauth-authorization-server>; rel="oauth-authorization-server"
+  Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
 
-/auth.md
+/llms.txt
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
 
-/.well-known/auth.md
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/BENCHMARKS.md
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
 

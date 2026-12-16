@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nighthawk vs Okular &amp; PDFgear on Windows 11</title>
+    <meta name="description" content="Compare Nighthawk PDF Reader v1.5.0 against Okular and PDFgear on Windows 11: native Direct2D vs KDE Qt / full converter suites, RAM, dark mode, and honest trade-offs." />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="apple-touch-icon" href="/logo.webp" />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/okular-and-pdfgear-alternative" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Nighthawk vs Okular & PDFgear on Windows 11" />
+    <meta property="og:description" content="How Nighthawk's 23.2 MB native Win32/Direct2D reader compares with KDE Okular and PDFgear on Windows 11." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/okular-and-pdfgear-alternative" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nighthawk vs Okular & PDFgear on Windows 11" />
+    <meta name="twitter:description" content="Choosing between Nighthawk, Okular, and PDFgear for reading, editing, and dark mode on Windows 11." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-normal.png" />
+    <link rel="preload" href="/nighthawk.webp" as="image" type="image/webp" />
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+    <div class="site-wrapper">
+      <header class="header">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
+          <a href="/benchmarks">Benchmarks</a>
+          <a href="/dark-mode">Dark Mode</a>
+          <a href="/annotations">Annotations</a>
+          <a href="/security">Security</a>
+        </nav>
+        <div class="header-actions">
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download v1.5.0 &rsaquo;</a>
+        </div>
+      </header>
+
+      <main class="prose">
+        <h1>Nighthawk vs. Okular &amp; PDFgear on Windows 11</h1>
+        <p><strong>Direct answer:</strong> <strong>Okular</strong> (KDE&#39;s cross-platform viewer) and <strong>PDFgear</strong> (a full PDF editor and converter) are two of the strongest free PDF tools available—but they solve different problems than Nighthawk. Pick <strong>Nighthawk</strong> when you want a tiny (23.2 MB), zero-AI, native Win32/Direct2D Windows reader with 14 reading modes and 18–45 MB RAM; pick <strong>Okular</strong> for multi-format/Linux parity or <strong>PDFgear</strong> when you need OCR, conversion, or page editing.</p>
+
+        <h2>Three Different Architectures, Three Different Strengths</h2>
+        <div style="overflow-x: auto; margin: 1.5rem 0;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.94rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid rgba(16, 185, 129, 0.4); color: #10b981;">
+                <th style="padding: 0.7rem;">Dimension</th>
+                <th style="padding: 0.7rem;">Nighthawk v1.5.0</th>
+                <th style="padding: 0.7rem;">Okular (KDE)</th>
+                <th style="padding: 0.7rem;">PDFgear</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.7rem; font-weight: 600;">Primary Role</td><td style="padding: 0.7rem; color: #10b981;">Fast native PDF reader &amp; annotator</td><td style="padding: 0.7rem;">Universal document viewer</td><td style="padding: 0.7rem;">Full PDF editor, converter &amp; AI suite</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.7rem; font-weight: 600;">Windows Stack</td><td style="padding: 0.7rem; color: #10b981;">Native Win32 C++ &amp; Direct2D</td><td style="padding: 0.7rem;">Qt / KDE Frameworks port</td><td style="padding: 0.7rem;">Desktop editor bundle</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.7rem; font-weight: 600;">Dark Reading</td><td style="padding: 0.7rem; color: #10b981;">14 HLSL modes (Predator, Campfire, Smart Invert)</td><td style="padding: 0.7rem;">Accessibility color inversion</td><td style="padding: 0.7rem;">Theme modes</td></tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 0.7rem; font-weight: 600;">OCR, Merge &amp; Word Export</td><td style="padding: 0.7rem;">No</td><td style="padding: 0.7rem;">No built-in Word export</td><td style="padding: 0.7rem; color: #10b981;">Yes (full converter/editor)</td></tr>
+              <tr><td style="padding: 0.7rem; font-weight: 600;">Formats Beyond PDF</td><td style="padding: 0.7rem;">PDF only</td><td style="padding: 0.7rem; color: #10b981;">EPUB, DjVu, Markdown, CBZ, CHM, etc.</td><td style="padding: 0.7rem;">PDF authoring &amp; Office conversion</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Where Okular or PDFgear Wins</h2>
+        <ul>
+          <li><strong>Choose Okular</strong> if you work across Linux and Windows, open EPUB/DjVu/comic archives alongside PDFs, or need KDE&#39;s stamps, popup notes, and mature GPLv2 packaging.</li>
+          <li><strong>Choose PDFgear</strong> if you need to merge/split pages, run OCR on scans, convert PDFs to Word/Excel, or edit text and fillable forms.</li>
+        </ul>
+
+        <h2>Why Windows Readers Choose Nighthawk Alongside or Instead</h2>
+        <p>Many Windows users keep PDFgear installed for occasional editing while making <strong>Nighthawk</strong> their daily reading app: it installs at 23.2 MB (or runs via <a href="/portable-pdf-reader-windows" style="color: #10b981;">27.8 MB portable ZIP</a>), launches in 285 ms, keeps Windows UI crisp without Qt styling quirks, and pairs <a href="/nighthawk-tools-and-shortcuts" style="color: #10b981;">Command Palette navigation</a> with <a href="/dark-mode" style="color: #10b981;">14 reading modes</a> and zero cloud AI telemetry.</p>
+
+        <h2>People Also Ask</h2>
+        <h3>Is Nighthawk lighter than Okular and PDFgear on Windows 11?</h3>
+        <p>Yes for pure PDF reading: Nighthawk is compiled directly against Win32 and Direct2D at 23.2 MB with 18 MB idle RAM and zero Qt runtime libraries or converter/AI modules.</p>
+
+        <h3>Can I use PDFgear for editing and Nighthawk for daily reading?</h3>
+        <p>Yes—that is a common workflow. Set Nighthawk as your <a href="/how-to-set-default-pdf-reader-windows-11" style="color: #10b981;">default Windows 11 PDF reader</a> for fast opening and dark-mode study, and launch an editor only when you need OCR or page merging.</p>
+      </main>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
+          </div>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Dark Mode Without Inverting Images | Nighthawk PDF</title>
+    <meta name="description" content="How Smart Invert darkens white PDF backgrounds on Windows while preserving chart and diagram colors—plus how HLSL luminance shaders beat basic RGB inversion." />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="apple-touch-icon" href="/logo.webp" />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/pdf-dark-mode-without-inverting-images" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="PDF Dark Mode Without Inverting Images | Nighthawk PDF" />
+    <meta property="og:description" content="Read textbooks and technical papers in dark mode without turning colored charts into photo negatives using Smart Invert HLSL shaders." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/pdf-dark-mode-without-inverting-images" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PDF Dark Mode Without Inverting Images | Nighthawk PDF" />
+    <meta name="twitter:description" content="How Smart Invert darkens PDF backgrounds while keeping color saturation intact." />
+    <meta name="twitter:image" content="https://www.nighthawkpdfreader.app/real-predator.png" />
+    <link rel="preload" href="/nighthawk-normal-mode-windows.webp" as="image" type="image/webp" />
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+    <div class="site-wrapper">
+      <header class="header">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Download</a>
+          <a href="/benchmarks">Benchmarks</a>
+          <a href="/dark-mode">Dark Mode</a>
+          <a href="/annotations">Annotations</a>
+          <a href="/security">Security</a>
+        </nav>
+        <div class="header-actions">
+          <a href="https://github.com/sailin0037/Nighthawk/releases/latest/download/Nighthawk-Setup.exe" class="btn btn-white">Download v1.5.0 &rsaquo;</a>
+        </div>
+      </header>
+
+      <main class="prose">
+        <h1>PDF Dark Mode Without Inverting Images</h1>
+        <p><strong>Direct answer:</strong> Standard PDF dark modes use mathematical RGB inversion (<code>1.0 - RGB</code>), which flips red into cyan, blue into orange, and photographs into ghostly negatives. Nighthawk's <strong>Smart Invert</strong> mode replaces that naive negative with an HLSL pixel shader that thresholds page luminance and blends original color saturation back into colored figures, charts, and syntax-highlighted code.</p>
+
+        <h2>Why Basic PDF Color Inversion Ruins Diagrams</h2>
+        <p>When an ordinary reader or browser extension applies a CSS <code>invert(1)</code> filter or negative color matrix, it treats every pixel identically:</p>
+        <ul>
+          <li>A white margin (<code>#FFFFFF</code>) becomes black (<code>#000000</code>), which is what you want.</li>
+          <li>A blue heatmap, green circuit trace, or skin-toned medical photograph also gets inverted along every RGB channel, destroying legend keys and making figures unreadable.</li>
+        </ul>
+
+        <h2>How Smart Invert Works Under the Hood</h2>
+        <p>In Nighthawk's Direct2D shader pipeline (<code>NighthawkFilter.hlsl</code>), <strong>Smart Invert</strong> converts each pixel from sRGB to linear color space and computes perceptual luminance (<code>0.2126 R + 0.7152 G + 0.0722 B</code>):</p>
+        <ol>
+          <li><strong>Bright paper pixels (luminance &gt; 0.65):</strong> Mapped smoothly into dark charcoal (<code>#0D0D0F</code> to <code>#1E1E24</code>) so white backgrounds stop blasting glare.</li>
+          <li><strong>Dark ink pixels (luminance &le; 0.65):</strong> Remapped onto legible off-white text (<code>#73737A</code> to <code>#E0E0E6</code>) rather than harsh pure white.</li>
+          <li><strong>Chromatic preservation:</strong> The shader measures how far each pixel sits from neutral gray and retains up to full color saturation on colored lines, bar graphs, and highlights instead of inverting their hue.</li>
+        </ol>
+
+        <h2>Visual Proof: Light Mode vs. Nighthawk Dark Rendering</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+          <figure style="margin: 0;">
+            <img src="/nighthawk-normal-mode-windows.webp" alt="PDF rendered in Original light mode inside Nighthawk on Windows 11" width="1600" height="847" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);" />
+            <figcaption style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">Original mode for print-accurate photography and color proofing.</figcaption>
+          </figure>
+          <figure style="margin: 0;">
+            <img src="/nighthawk-predator-dark-mode-windows.webp" alt="PDF rendered in Predator OLED dark mode inside Nighthawk on Windows 11" width="1600" height="850" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);" />
+            <figcaption style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">Predator mode for zero-glare night reading; switch to Smart Invert when viewing colored charts.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Honest Caveat: When Photos Still Shift</h2>
+        <p>Because PDFs store raster images and vector drawings flattened onto the same Direct2D surface, <strong>Smart Invert</strong> is luminance-aware rather than object-segmented: white backgrounds inside an embedded chart also darken, and very bright pastel photographs soften into dark tones. Whenever you need untouched photographic color for a figure, click the toolbar Mode Picker to toggle to <strong>Original</strong> in one click, then switch back to <strong>Smart Invert</strong> or <strong>Campfire</strong>.</p>
+
+        <h2>People Also Ask</h2>
+        <h3>How do I turn a PDF dark without inverting pictures on Windows?</h3>
+        <p>Install Nighthawk PDF Reader, open your PDF, click the Mode Picker in the top toolbar, and choose <strong>Smart Invert</strong>. Unlike Full Invert, Smart Invert remaps neutral white paper and dark text while preserving color saturation in diagrams, plots, and highlighted annotations.</p>
+
+        <h3>Which Nighthawk mode is best for colored charts vs. pure text?</h3>
+        <p>Use <strong>Smart Invert</strong> for scientific papers, financial reports, and textbooks containing colored graphs. Switch to <strong>Campfire</strong>, <strong>Twilight</strong>, or <strong>Predator</strong> when reading long stretches of plain black-and-white text in a dark room.</p>
+
+        <h3>Can I use dark mode PDF reading offline without browser extensions?</h3>
+        <p>Yes. Nighthawk runs all 14 reading modes locally on your Windows GPU with Direct2D and HLSL shaders—no browser flags, Chrome extensions, or cloud uploads required. Compare all modes on our <a href="/dark-mode" style="color: #10b981;">14 reading modes overview</a> or <a href="/download" style="color: #10b981;">download Nighthawk v1.5.0</a>.</p>
+      </main>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Download</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
+          </div>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

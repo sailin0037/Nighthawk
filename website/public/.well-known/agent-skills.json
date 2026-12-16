@@ -2,12 +2,22 @@
   "skills": [
     {
       "name": "download_pdf_reader",
-      "description": "Download the Nighthawk PDF Reader for Windows.",
+      "description": "Download Nighthawk PDF Reader v1.5.0 for Windows 10 and 11 (64-bit): 23.2 MB installer or 27.8 MB portable ZIP.",
       "url": "https://www.nighthawkpdfreader.app/download"
     },
     {
+      "name": "verify_checksums",
+      "description": "Verify official v1.5.0 SHA-256 checksums, VirusTotal hashes, and SmartScreen guidance.",
+      "url": "https://www.nighthawkpdfreader.app/security"
+    },
+    {
+      "name": "read_benchmarks",
+      "description": "Inspect cold-start, RAM footprint, and scroll benchmarks plus the PowerShell measurement script.",
+      "url": "https://www.nighthawkpdfreader.app/benchmarks"
+    },
+    {
       "name": "read_documentation",
-      "description": "Read documentation and features of Nighthawk PDF Reader.",
+      "description": "Read the canonical LLM-friendly overview of Nighthawk PDF Reader tools, 14 reading modes, and guides.",
       "url": "https://www.nighthawkpdfreader.app/llms.txt"
     }
   ]
