@@ -829,3 +829,43 @@ footer {
     width: 100%;
   }
 }
+
+.linux-mode-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.linux-mode-comparison figure {
+  margin: 0;
+}
+
+.linux-mode-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.5rem;
+}
+
+.linux-mode-comparison figcaption {
+  margin-top: 0.5rem;
+}
+
+.linux-guide dd {
+  margin: 0.25rem 0 1rem;
+}
+
+.linux-guide pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .linux-mode-comparison {
+    grid-template-columns: 1fr;
+  }
+}

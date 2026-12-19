@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Change the Default PDF Reader on Linux | Nighthawk</title>
+    <meta name="description" content="Change which app opens PDFs on Ubuntu, Linux Mint or KDE and confirm the current file association from the terminal." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux" />
+    <link rel="alternate" type="text/plain" title="Nighthawk PDF Reader LLM Summary" href="/llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Change the Default PDF Reader on Linux | Nighthawk" />
+    <meta property="og:description" content="Change which app opens PDFs on Ubuntu, Linux Mint or KDE and confirm the current file association from the terminal." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/linux-render-smart-invert.webp" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux#webpage",
+      "url": "https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux",
+      "name": "Change the Default PDF Reader on Linux | Nighthawk",
+      "description": "Change which app opens PDFs on Ubuntu, Linux Mint or KDE and confirm the current file association from the terminal.",
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.nighthawkpdfreader.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Linux",
+          "item": "https://www.nighthawkpdfreader.app/linux"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Change the Default PDF Reader on Linux",
+          "item": "https://www.nighthawkpdfreader.app/change-default-pdf-reader-linux"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+    <div class="site-wrapper">
+      <header class="header">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Windows</a>
+          <a href="/linux" aria-current="true">Linux</a>
+          <a href="/benchmarks">Benchmarks</a>
+          <a href="/dark-mode">Dark Mode</a>
+          <a href="/annotations">Annotations</a>
+          <a href="/security">Security</a>
+        </nav>
+        <div class="header-actions">
+          <a href="/download-linux" class="btn btn-white">Linux Preview &rsaquo;</a>
+        </div>
+      </header>
+
+      <main class="prose linux-guide">
+        <p><a href="/linux">Linux PDF guides</a></p>
+        <h1>Change the Default PDF Reader on Linux</h1>
+        <p>First open a sample PDF in the new application to check that it works. Then set the default association for <code>application/pdf</code>.</p>
+        <h2>Use the desktop settings</h2>
+        <ul>
+          <li><strong>GNOME and Ubuntu:</strong> right-click a PDF and look for the default application in its properties or Open With options. <a href="https://help.ubuntu.com/stable/ubuntu-help/files-open.html">Ubuntu file association guide</a>.</li>
+          <li><strong>Linux Mint Cinnamon:</strong> right-click a PDF in Nemo, open its properties and look in the Open With tab.</li>
+          <li><strong>KDE Plasma:</strong> open System Settings, search for File Associations, select <code>application/pdf</code> and move the desired application to the top of its preference list.</li>
+        </ul>
+        <h2>Check and change the association in a terminal</h2>
+        <pre><code>xdg-mime query default application/pdf</code></pre>
+        <p>To set it, supply the desktop file ID for the application installed on your system. For example, if your KDE package registers this ID:</p>
+        <pre><code>xdg-mime default org.kde.okular.desktop application/pdf
+xdg-mime query default application/pdf</code></pre>
+        <p>Double-click a fresh local PDF to verify. If the app is absent from the picker, check whether its package created a desktop entry. A <a href="/linux-pdf-reader-appimage">portable AppImage</a> may require desktop integration first. <a href="https://portland.freedesktop.org/doc/xdg-mime.html">xdg-mime manual</a>.</p>
+      </main>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Windows Download</a>
+            <a href="/linux" style="color: inherit; text-decoration: none;">Linux PDF Guides</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
+          </div>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

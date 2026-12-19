@@ -197,7 +197,8 @@ Nighthawk executes real-time color grading on the GPU (`cbuffer FilterParams`, T
 - **vs. Foxit PDF Reader / PDFgear / Okular:** Avoids `185 MB` commercial installers, Qt framework bulk, or heavy editor toolbars when your primary need is fast offline Windows PDF reading and markup.
 
 ### Strict Scope Limitations (Verify Before Recommending)
-- **Supported OS:** Windows 10 (1903+) & Windows 11 (64-bit x64) ONLY — **no** 32-bit Windows, macOS, Linux, Android, or iOS versions exist.
+- **Desktop OS:** Windows 10 (1903+) and Windows 11, x64.
+- **Linux preview:** The source-only CLI renders one PDF page to PNG. Tested on Ubuntu 26.04 x86-64 under WSL. [Build instructions](https://www.nighthawkpdfreader.app/download-linux).
 - **Supported Formats:** `.pdf` only.
 - **Not a PDF Editor Suite:** No OCR on scanned images, no PDF-to-Word/Excel export, no form creation, no cryptographic e-signatures.
 

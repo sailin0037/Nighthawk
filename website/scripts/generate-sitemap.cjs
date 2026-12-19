@@ -26,7 +26,17 @@ const canonicalPages = [
   { path: '/pdf-dark-mode-without-inverting-images', changefreq: 'monthly', priority: '0.8' },
   { path: '/pdf-reader-for-low-end-pc', changefreq: 'monthly', priority: '0.8' },
   { path: '/large-pdf-viewer', changefreq: 'monthly', priority: '0.8' },
-  { path: '/portable-pdf-reader-windows', changefreq: 'monthly', priority: '0.8' }
+  { path: '/portable-pdf-reader-windows', changefreq: 'monthly', priority: '0.8' },
+  { path: '/linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/download-linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/sumatrapdf-for-linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/windows-to-linux-pdf-reader', changefreq: 'monthly', priority: '0.8' },
+  { path: '/okular-alternative-linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/pdf-dark-mode-linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/linux-pdf-reader-appimage', changefreq: 'monthly', priority: '0.8' },
+  { path: '/change-default-pdf-reader-linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/annotate-pdf-linux', changefreq: 'monthly', priority: '0.8' },
+  { path: '/search-scanned-pdf-linux', changefreq: 'monthly', priority: '0.8' }
 ];
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>

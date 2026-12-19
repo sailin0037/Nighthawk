@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Nighthawk for Linux | Rendering Preview Source</title>
+    <meta name="description" content="Get the Nighthawk Linux rendering preview source and build instructions for Ubuntu 26.04 x86-64. Check desktop and package availability." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="canonical" href="https://www.nighthawkpdfreader.app/download-linux" />
+    <link rel="alternate" type="text/plain" title="Nighthawk PDF Reader LLM Summary" href="/llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Download Nighthawk for Linux | Rendering Preview Source" />
+    <meta property="og:description" content="Get the Nighthawk Linux rendering preview source and build instructions for Ubuntu 26.04 x86-64. Check desktop and package availability." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/linux-render-smart-invert.webp" />
+    <meta property="og:url" content="https://www.nighthawkpdfreader.app/download-linux" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nighthawkpdfreader.app/download-linux#webpage",
+      "url": "https://www.nighthawkpdfreader.app/download-linux",
+      "name": "Download Nighthawk for Linux | Rendering Preview Source",
+      "description": "Get the Nighthawk Linux rendering preview source and build instructions for Ubuntu 26.04 x86-64. Check desktop and package availability.",
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://www.nighthawkpdfreader.app/download-linux#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.nighthawkpdfreader.app/download-linux#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.nighthawkpdfreader.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Linux",
+          "item": "https://www.nighthawkpdfreader.app/linux"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Download the Nighthawk Linux Preview",
+          "item": "https://www.nighthawkpdfreader.app/download-linux"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+    <div class="site-wrapper">
+      <header class="header">
+        <a href="/" class="logo">NIGHTHAWK</a>
+        <nav class="main-nav">
+          <a href="/download">Windows</a>
+          <a href="/linux" aria-current="true">Linux</a>
+          <a href="/benchmarks">Benchmarks</a>
+          <a href="/dark-mode">Dark Mode</a>
+          <a href="/annotations">Annotations</a>
+          <a href="/security">Security</a>
+        </nav>
+        <div class="header-actions">
+          <a href="/download-linux" class="btn btn-white">Linux Preview &rsaquo;</a>
+        </div>
+      </header>
+
+      <main class="prose linux-guide">
+        <p><a href="/linux">Linux PDF guides</a></p>
+        <h1>Download the Nighthawk Linux Preview</h1>
+        <p>The Linux preview is a source build for a command-line tool. It takes a local PDF, a page number and a reading mode, then writes a PNG. The desktop PDF reader is <a href="/download">available for Windows</a>.</p>
+        <p><a class="btn btn-white" href="https://github.com/sailin0037/Nighthawk/releases/tag/v1.6.0-linux-preview.1">Get Linux Preview Source &rsaquo;</a></p>
+        <h2>Tested build</h2>
+        <p>Ubuntu 26.04 on x86-64 under WSL, with CMake 3.25 or newer, a C++20 compiler and shared MuPDF development libraries. The commands below run from the root of the Linux preview source extracted from GitHub.</p>
+        <pre><code>sudo apt install cmake g++ make libmupdf-dev
+cmake -S app -B build-linux -DCMAKE_BUILD_TYPE=Release
+cmake --build build-linux
+./build-linux/nighthawk-render document.pdf 1 Original original.png
+./build-linux/nighthawk-render document.pdf 1 'Smart Invert' dark.png</code></pre>
+        <p>Replace <code>document.pdf</code> with the path to your PDF. Page numbers start at 1. Choose fresh output filenames for each render. You can <a href="/nighthawk-heat-diffusion-sample.pdf">try our sample PDF</a> and compare the results with the <a href="/linux">published renders</a>.</p>
+        <h2>Linux desktop packages</h2>
+        <p>AppImage, Flatpak, DEB, RPM, Arch packages and prebuilt tarballs are currently unavailable for Nighthawk. ARM64 and RISC-V builds are unverified. For a graphical reader you can use today, see the <a href="/linux-pdf-reader-appimage">Linux packaging guide</a> or the <a href="/okular-alternative-linux">desktop reader comparison</a>.</p>
+      </main>
+
+      <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Product</strong>
+            <a href="/download" style="color: inherit; text-decoration: none;">Windows Download</a>
+            <a href="/linux" style="color: inherit; text-decoration: none;">Linux PDF Guides</a>
+            <a href="/release-1-5" style="color: inherit; text-decoration: none;">Release v1.5.0</a>
+            <a href="/benchmarks" style="color: inherit; text-decoration: none;">Benchmarks</a>
+            <a href="/nighthawk-tools-and-shortcuts" style="color: inherit; text-decoration: none;">Tools &amp; Shortcuts</a>
+            <a href="/security" style="color: inherit; text-decoration: none;">Security &amp; Hashes</a>
+            <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Guides</strong>
+            <a href="/dark-mode" style="color: inherit; text-decoration: none;">Dark Mode</a>
+            <a href="/pdf-dark-mode-without-inverting-images" style="color: inherit; text-decoration: none;">Dark Mode Without Inverting Images</a>
+            <a href="/annotations" style="color: inherit; text-decoration: none;">Annotations</a>
+            <a href="/how-to-fix-pdf-scrolling-lag" style="color: inherit; text-decoration: none;">Fix PDF Scrolling Lag</a>
+            <a href="/pdf-reader-for-research-papers-and-students" style="color: inherit; text-decoration: none;">Research Papers &amp; Students</a>
+            <a href="/pdf-reader-for-low-end-pc" style="color: inherit; text-decoration: none;">PDF Reader for 4GB RAM PC</a>
+            <a href="/large-pdf-viewer" style="color: inherit; text-decoration: none;">Large PDF Viewer</a>
+            <a href="/portable-pdf-reader-windows" style="color: inherit; text-decoration: none;">Portable PDF Reader</a>
+            <a href="/how-to-set-default-pdf-reader-windows-11" style="color: inherit; text-decoration: none;">Set Default PDF in Windows 11</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+            <strong style="color: #fff; opacity: 1;">Compare</strong>
+            <a href="/sumatra-pdf-alternative-with-dark-mode" style="color: inherit; text-decoration: none;">Nighthawk vs SumatraPDF</a>
+            <a href="/adobe-acrobat-alternative" style="color: inherit; text-decoration: none;">Adobe Acrobat Alternative</a>
+            <a href="/foxit-reader-alternative" style="color: inherit; text-decoration: none;">Foxit Reader Alternative</a>
+            <a href="/microsoft-edge-pdf-reader-alternative" style="color: inherit; text-decoration: none;">Edge PDF Alternative</a>
+            <a href="/okular-and-pdfgear-alternative" style="color: inherit; text-decoration: none;">Okular &amp; PDFgear Alternative</a>
+          </div>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.85rem; margin-top: 1rem;">&copy; 2026 Nighthawk PDF Reader. All rights reserved.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
