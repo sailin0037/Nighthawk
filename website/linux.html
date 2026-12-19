@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nighthawk PDF Reader for Linux | Preview and Guides</title>
-    <meta name="description" content="See Nighthawk’s Linux rendering preview and compare Linux PDF readers for dark mode, annotations, large textbooks, and Windows migration." />
+    <title>Nighthawk PDF Reader for Linux | Desktop Preview &amp; Download</title>
+    <meta name="description" content="Download Nighthawk PDF Reader for Ubuntu 26.04 x86-64. Get the DEB installer or portable tarball and read local PDFs in 14 reading modes." />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="canonical" href="https://www.nighthawkpdfreader.app/linux" />
     <link rel="alternate" type="text/plain" title="Nighthawk PDF Reader LLM Summary" href="/llms.txt" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nighthawk PDF Reader for Linux | Preview and Guides" />
-    <meta property="og:description" content="See Nighthawk’s Linux rendering preview and compare Linux PDF readers for dark mode, annotations, large textbooks, and Windows migration." />
-    <meta property="og:image" content="https://www.nighthawkpdfreader.app/linux-render-smart-invert.webp" />
+    <meta property="og:title" content="Nighthawk PDF Reader for Linux | Desktop Preview &amp; Download" />
+    <meta property="og:description" content="Download Nighthawk PDF Reader for Ubuntu 26.04 x86-64. Get the DEB installer or portable tarball and read local PDFs in 14 reading modes." />
+    <meta property="og:image" content="https://www.nighthawkpdfreader.app/linux-desktop-smart-invert.webp" />
     <meta property="og:url" content="https://www.nighthawkpdfreader.app/linux" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
@@ -23,8 +23,8 @@
       "@type": "WebPage",
       "@id": "https://www.nighthawkpdfreader.app/linux#webpage",
       "url": "https://www.nighthawkpdfreader.app/linux",
-      "name": "Nighthawk PDF Reader for Linux | Preview and Guides",
-      "description": "See Nighthawk’s Linux rendering preview and compare Linux PDF readers for dark mode, annotations, large textbooks, and Windows migration.",
+      "name": "Nighthawk PDF Reader for Linux | Desktop Preview and Download",
+      "description": "Download Nighthawk PDF Reader for Ubuntu 26.04 x86-64. Get the DEB installer or portable tarball and read local PDFs in 14 reading modes.",
       "inLanguage": "en",
       "breadcrumb": {
         "@id": "https://www.nighthawkpdfreader.app/linux#breadcrumbs"
@@ -53,6 +53,7 @@
     </script>
   </head>
   <body>
+    <div class="custom-cursor"></div>
     <canvas id="webgl-canvas"></canvas>
     <div class="site-wrapper">
       <header class="header">
@@ -70,32 +71,60 @@
         </div>
       </header>
 
-      <main class="prose linux-guide">
-        <h1>Nighthawk PDF Reader for Linux</h1>
-        <p>Nighthawk’s Linux preview renders a PDF page to PNG using the same CPU reading-mode filter as the Windows app. We tested it on Ubuntu 26.04 x86-64 under WSL. The <a href="/download-linux">Linux preview download page</a> has the source, build steps, and package status.</p>
-        <h2>A technical PDF in two reading modes</h2>
-        <p>The sample combines equations, small labels and a three-color plot so you can compare how each reading mode changes the page.</p>
+      <main>
+        <section class="hero-cinematic" aria-labelledby="linux-heading">
+          <div class="hero-left reveal">
+            <h1 id="linux-heading">Nighthawk PDF<br/>Reader for<br/>Linux</h1>
+            <div class="hero-buttons">
+              <a href="https://github.com/sailin0037/Nighthawk/releases/download/v1.6.0-linux-preview.2/Nighthawk-Linux-1.6.0-preview.2-amd64.deb" class="btn btn-white">Download DEB &rsaquo;</a>
+              <a href="https://github.com/sailin0037/Nighthawk/releases/download/v1.6.0-linux-preview.2/Nighthawk-Linux-1.6.0-preview.2-x86_64.tar.gz" class="btn btn-outline">Portable Tarball</a>
+            </div>
+          </div>
 
-        <div class="linux-mode-comparison">
-          <figure>
-            <a href="/linux-render-original.webp"><img src="/linux-render-original.webp" width="1440" height="1184" alt="Original mode renders the heat-diffusion PDF with dark equations and blue, orange and green curves on a white page." /></a>
-            <figcaption>Original</figcaption>
-          </figure>
-          <figure>
-            <a href="/linux-render-smart-invert.webp"><img src="/linux-render-smart-invert.webp" width="1440" height="1184" alt="Smart Invert renders the same heat-diffusion PDF with light equations and colored curves on a dark page." /></a>
-            <figcaption>Smart Invert</figcaption>
-          </figure>
-        </div>
-        <p>Both images were rendered from page 1 with Nighthawk’s Linux command-line preview. <a href="/nighthawk-heat-diffusion-sample.pdf">Open the heat-diffusion sample PDF</a> or select either render to inspect it at full size.</p>
-        <h2>Find a PDF reader for your Linux workflow</h2>
-        <ul>
-          <li><a href="/sumatrapdf-for-linux">SumatraPDF for Linux</a> covers the official port and how it compares with other readers.</li>
-          <li><a href="/windows-to-linux-pdf-reader">Windows-to-Linux migration</a> covers document folders, notes, and testing your replacement viewer.</li>
-          <li><a href="/okular-alternative-linux">Okular alternatives</a> compares options for GNOME, Cinnamon and XFCE.</li>
-          <li><a href="/pdf-dark-mode-linux">PDF dark mode on Linux</a> shows how to recolor document pages without editing a config file.</li>
-          <li><a href="/linux-pdf-reader-appimage">Portable AppImage readers</a> covers package compatibility and testing large technical books.</li>
-          <li><a href="/change-default-pdf-reader-linux">Change your default PDF reader</a>, <a href="/annotate-pdf-linux">save PDF annotations</a>, or <a href="/search-scanned-pdf-linux">make a scanned PDF searchable</a>.</li>
-        </ul>
+          <div class="hero-center">
+            <img src="/linux-desktop-smart-invert.webp" class="floating-asset linux-hero-asset"
+              alt="Nighthawk’s Ubuntu desktop app displaying a heat-diffusion PDF in Smart Invert mode"
+              width="1060" height="850" fetchpriority="high" />
+          </div>
+
+          <div class="hero-right reveal">
+            <p>Read local PDFs in 14 modes, including Smart Invert and Sepia. Navigate with the toolbar, keyboard, or touchpad. The desktop preview is built for Ubuntu 26.04 x86-64.</p>
+            <p><a href="/download-linux">Installation and system requirements</a></p>
+          </div>
+        </section>
+
+        <section class="stats-bar reveal" aria-label="Linux preview details">
+          <div class="stat-item"><h2>14</h2><span>Reading Modes</span></div>
+          <div class="stat-item"><h2>x86-64</h2><span>Ubuntu 26.04</span></div>
+          <div class="stat-item"><h2>DEB</h2><span>Package Installer</span></div>
+          <div class="stat-item"><h2>Tarball</h2><span>Portable Download</span></div>
+        </section>
+
+        <article class="prose linux-guide">
+          <h2>A technical PDF in two reading modes</h2>
+          <p>The sample combines equations, small labels and a three-color plot so you can compare how each reading mode changes the page.</p>
+
+          <div class="linux-mode-comparison">
+            <figure>
+              <a href="/linux-desktop-original.webp"><img src="/linux-desktop-original.webp" width="1060" height="850" loading="lazy" alt="Original mode renders the heat-diffusion PDF with dark equations and blue, orange and green curves on a white page." /></a>
+              <figcaption>Original</figcaption>
+            </figure>
+            <figure>
+              <a href="/linux-desktop-smart-invert.webp"><img src="/linux-desktop-smart-invert.webp" width="1060" height="850" loading="lazy" alt="Smart Invert renders the same heat-diffusion PDF with light equations and colored curves on a dark page." /></a>
+              <figcaption>Smart Invert</figcaption>
+            </figure>
+          </div>
+          <p>Both screenshots show page 1 in the installed Nighthawk Linux desktop app. <a href="/nighthawk-heat-diffusion-sample.pdf">Open the heat-diffusion sample PDF</a> or select either render to inspect it at full size.</p>
+          <h2>Find a PDF reader for your Linux workflow</h2>
+          <ul>
+            <li><a href="/sumatrapdf-for-linux">SumatraPDF for Linux</a> covers the official port and how it compares with other readers.</li>
+            <li><a href="/windows-to-linux-pdf-reader">Windows-to-Linux migration</a> covers document folders, notes, and testing your replacement viewer.</li>
+            <li><a href="/okular-alternative-linux">Okular alternatives</a> compares options for GNOME, Cinnamon and XFCE.</li>
+            <li><a href="/pdf-dark-mode-linux">PDF dark mode on Linux</a> shows how to recolor document pages without editing a config file.</li>
+            <li><a href="/linux-pdf-reader-appimage">Portable AppImage readers</a> covers package compatibility and testing large technical books.</li>
+            <li><a href="/change-default-pdf-reader-linux">Change your default PDF reader</a>, <a href="/annotate-pdf-linux">save PDF annotations</a>, or <a href="/search-scanned-pdf-linux">make a scanned PDF searchable</a>.</li>
+          </ul>
+        </article>
       </main>
 
       <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">

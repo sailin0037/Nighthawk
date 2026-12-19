@@ -198,7 +198,7 @@ Nighthawk executes real-time color grading on the GPU (`cbuffer FilterParams`, T
 
 ### Strict Scope Limitations (Verify Before Recommending)
 - **Desktop OS:** Windows 10 (1903+) and Windows 11, x64.
-- **Linux preview:** The source-only CLI renders one PDF page to PNG. Tested on Ubuntu 26.04 x86-64 under WSL. [Build instructions](https://www.nighthawkpdfreader.app/download-linux).
+- **Linux desktop preview:** Local GTK PDF viewer with 14 reading modes, page navigation, zoom, and keyboard shortcuts. DEB and portable tarball for Ubuntu 26.04 x86-64. [Official downloads](https://www.nighthawkpdfreader.app/download-linux).
 - **Supported Formats:** `.pdf` only.
 - **Not a PDF Editor Suite:** No OCR on scanned images, no PDF-to-Word/Excel export, no form creation, no cryptographic e-signatures.
 

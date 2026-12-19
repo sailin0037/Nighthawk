@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Download Nighthawk for Linux | Rendering Preview Source</title>
-    <meta name="description" content="Get the Nighthawk Linux rendering preview source and build instructions for Ubuntu 26.04 x86-64. Check desktop and package availability." />
+    <title>Download Nighthawk for Linux | DEB and Portable Tarball</title>
+    <meta name="description" content="Install Nighthawk PDF Reader on Ubuntu 26.04 x86-64 with the DEB package or run the portable tarball. Get checksums and setup instructions." />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="canonical" href="https://www.nighthawkpdfreader.app/download-linux" />
     <link rel="alternate" type="text/plain" title="Nighthawk PDF Reader LLM Summary" href="/llms.txt" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Download Nighthawk for Linux | Rendering Preview Source" />
-    <meta property="og:description" content="Get the Nighthawk Linux rendering preview source and build instructions for Ubuntu 26.04 x86-64. Check desktop and package availability." />
+    <meta property="og:title" content="Download Nighthawk for Linux | DEB and Portable Tarball" />
+    <meta property="og:description" content="Install Nighthawk PDF Reader on Ubuntu 26.04 x86-64 with the DEB package or run the portable tarball. Get checksums and setup instructions." />
     <meta property="og:image" content="https://www.nighthawkpdfreader.app/linux-render-smart-invert.webp" />
     <meta property="og:url" content="https://www.nighthawkpdfreader.app/download-linux" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -23,8 +23,8 @@
       "@type": "WebPage",
       "@id": "https://www.nighthawkpdfreader.app/download-linux#webpage",
       "url": "https://www.nighthawkpdfreader.app/download-linux",
-      "name": "Download Nighthawk for Linux | Rendering Preview Source",
-      "description": "Get the Nighthawk Linux rendering preview source and build instructions for Ubuntu 26.04 x86-64. Check desktop and package availability.",
+      "name": "Download Nighthawk for Linux | DEB and Portable Tarball",
+      "description": "Install Nighthawk PDF Reader on Ubuntu 26.04 x86-64 with the DEB package or run the portable tarball. Get checksums and setup instructions.",
       "inLanguage": "en",
       "breadcrumb": {
         "@id": "https://www.nighthawkpdfreader.app/download-linux#breadcrumbs"
@@ -49,7 +49,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Download the Nighthawk Linux Preview",
+          "name": "Download Nighthawk PDF Reader for Linux",
           "item": "https://www.nighthawkpdfreader.app/download-linux"
         }
       ]
@@ -78,19 +78,30 @@
 
       <main class="prose linux-guide">
         <p><a href="/linux">Linux PDF guides</a></p>
-        <h1>Download the Nighthawk Linux Preview</h1>
-        <p>The Linux preview is a source build for a command-line tool. It takes a local PDF, a page number and a reading mode, then writes a PNG. The desktop PDF reader is <a href="/download">available for Windows</a>.</p>
-        <p><a class="btn btn-white" href="https://github.com/sailin0037/Nighthawk/releases/tag/v1.6.0-linux-preview.1">Get Linux Preview Source &rsaquo;</a></p>
-        <h2>Tested build</h2>
-        <p>Ubuntu 26.04 on x86-64 under WSL, with CMake 3.25 or newer, a C++20 compiler and shared MuPDF development libraries. The commands below run from the root of the Linux preview source extracted from GitHub.</p>
-        <pre><code>sudo apt install cmake g++ make libmupdf-dev
-cmake -S app -B build-linux -DCMAKE_BUILD_TYPE=Release
-cmake --build build-linux
-./build-linux/nighthawk-render document.pdf 1 Original original.png
-./build-linux/nighthawk-render document.pdf 1 'Smart Invert' dark.png</code></pre>
-        <p>Replace <code>document.pdf</code> with the path to your PDF. Page numbers start at 1. Choose fresh output filenames for each render. You can <a href="/nighthawk-heat-diffusion-sample.pdf">try our sample PDF</a> and compare the results with the <a href="/linux">published renders</a>.</p>
-        <h2>Linux desktop packages</h2>
-        <p>AppImage, Flatpak, DEB, RPM, Arch packages and prebuilt tarballs are currently unavailable for Nighthawk. ARM64 and RISC-V builds are unverified. For a graphical reader you can use today, see the <a href="/linux-pdf-reader-appimage">Linux packaging guide</a> or the <a href="/okular-alternative-linux">desktop reader comparison</a>.</p>
+        <h1>Download Nighthawk PDF Reader for Linux</h1>
+        <p>The Nighthawk desktop preview opens local PDFs and offers 14 reading modes, page navigation, zoom, a keyboard shortcut guide, and touchpad scrolling. The published builds target Ubuntu 26.04 x86-64.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-white" href="https://github.com/sailin0037/Nighthawk/releases/download/v1.6.0-linux-preview.2/Nighthawk-Linux-1.6.0-preview.2-amd64.deb">Download DEB &rsaquo;</a>
+          <a class="btn btn-outline" href="https://github.com/sailin0037/Nighthawk/releases/download/v1.6.0-linux-preview.2/Nighthawk-Linux-1.6.0-preview.2-x86_64.tar.gz">Portable Tarball</a>
+        </div>
+        <p><a href="https://github.com/sailin0037/Nighthawk/releases/tag/v1.6.0-linux-preview.2">GitHub release notes</a> · <a href="https://github.com/sailin0037/Nighthawk/releases/download/v1.6.0-linux-preview.2/SHA256SUMS.txt">SHA-256 checksums</a></p>
+
+        <h2>Install on Ubuntu 26.04</h2>
+        <pre><code>sudo apt install ./Nighthawk-Linux-1.6.0-preview.2-amd64.deb</code></pre>
+        <p>Open Nighthawk PDF Reader from your applications menu, or run <code>nighthawk</code> in a terminal. APT installs the required GTK and Poppler packages.</p>
+
+        <h2>Run the portable tarball</h2>
+        <p>The tarball runs from its extracted folder. It uses GTK 4 and Poppler utilities from the host system.</p>
+        <pre><code>sudo apt install libgtk-4-1 poppler-utils
+tar -xzf Nighthawk-Linux-1.6.0-preview.2-x86_64.tar.gz
+cd Nighthawk-Linux-1.6.0-preview.2-x86_64
+./bin/nighthawk</code></pre>
+
+        <h2>Verify the files</h2>
+        <p>Download <a href="https://github.com/sailin0037/Nighthawk/releases/download/v1.6.0-linux-preview.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> into the same folder as the package you downloaded, then run <code>sha256sum --check --ignore-missing SHA256SUMS.txt</code>. The installed Linux preview opens and displays PDFs. Use the <a href="/annotate-pdf-linux">Linux annotations guide</a> if your workflow requires editing markup.</p>
+
+        <h2>Other Linux builds</h2>
+        <p>AppImage, Flatpak, RPM, Arch, ARM64, and RISC-V builds are currently unavailable. The <a href="https://github.com/sailin0037/Nighthawk/blob/v1.6.0-linux-preview.2/app/README.md#nighthawk-for-linux">source and build instructions</a> cover the desktop application and the separate command-line renderer.</p>
       </main>
 
       <footer style="padding: 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
