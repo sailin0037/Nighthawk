@@ -17,6 +17,7 @@
   <a href="https://nighthawkpdfreader.app">Official Website</a> •
   <a href="https://github.com/sailin0037/nightwank/releases/latest/download/Nighthawk-Setup.exe">Download Setup (.exe)</a> •
   <a href="https://github.com/sailin0037/nightwank/releases/latest/download/Nighthawk-Windows-Portable.zip">Download Portable (.zip)</a> •
+  <a href="https://www.nighthawkpdfreader.app/linux">Linux Desktop Preview</a> •
   <a href="https://nighthawkpdfreader.app/security.html">Trust & Security Center</a>
 </p>
 

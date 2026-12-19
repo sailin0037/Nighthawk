@@ -33,3 +33,34 @@ cmake --build build-linux
 
 Page numbers start at 1. Use the reading mode name shown in the Windows mode picker,
 such as `Original`, `Smart Invert`, or `Predator`. Choose a new PNG output path.
+
+## Nighthawk for Linux
+
+The GTK desktop preview opens local PDFs, with 14 reading modes, page controls,
+fit-to-page zoom, keyboard shortcuts (F1), and touchpad scrolling. The Linux
+desktop uses the system `pdfinfo` and `pdftoppm` programs from Poppler to read
+and rasterize documents in a separate process. The optional command-line
+renderer above continues to use shared MuPDF.
+
+On Ubuntu 26.04 x86-64, install the build dependencies and run these commands
+from the repository root:
+
+```sh
+sudo apt install cmake g++ make pkg-config libgtk-4-dev poppler-utils dpkg-dev
+cmake -S app -B app/build-linux-desktop -DCMAKE_BUILD_TYPE=Release \
+  -DNIGHTHAWK_BUILD_LINUX_DESKTOP=ON -DNIGHTHAWK_BUILD_LINUX_RENDERER=OFF
+cmake --build app/build-linux-desktop
+./app/build-linux-desktop/nighthawk website/public/nighthawk-heat-diffusion-sample.pdf
+```
+
+To create the installable packages:
+
+```sh
+cd app/build-linux-desktop
+cpack -G DEB -D CPACK_PACKAGING_INSTALL_PREFIX=/usr
+cpack -G TGZ -D CPACK_PACKAGING_INSTALL_PREFIX=/
+```
+
+Use the DEB for application-menu and PDF file integration, or extract the tarball
+and run `bin/nighthawk` on a system with GTK 4.12 or newer and Poppler utilities.
+The portable archive uses the host runtime libraries.

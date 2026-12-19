@@ -7,15 +7,44 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    find_path(MUPDF_INCLUDE_DIR NAMES mupdf/fitz.h REQUIRED)
-    find_library(MUPDF_LIBRARY NAMES mupdf REQUIRED)
+    option(NIGHTHAWK_BUILD_LINUX_RENDERER "Build the optional MuPDF command-line renderer" ON)
+    if(NIGHTHAWK_BUILD_LINUX_RENDERER)
+        find_path(MUPDF_INCLUDE_DIR NAMES mupdf/fitz.h REQUIRED)
+        find_library(MUPDF_LIBRARY NAMES mupdf REQUIRED)
 
-    add_executable(nighthawk-render
-        linux/RenderPage.cpp
-        src/render/ColorFilter.cpp
-    )
-    target_include_directories(nighthawk-render PRIVATE "${MUPDF_INCLUDE_DIR}")
-    target_link_libraries(nighthawk-render PRIVATE "${MUPDF_LIBRARY}")
+        add_executable(nighthawk-render linux/RenderPage.cpp src/render/ColorFilter.cpp)
+        target_include_directories(nighthawk-render PRIVATE "${MUPDF_INCLUDE_DIR}")
+        target_link_libraries(nighthawk-render PRIVATE "${MUPDF_LIBRARY}")
+    endif()
+
+    option(NIGHTHAWK_BUILD_LINUX_DESKTOP "Build the GTK PDF reader" OFF)
+    if(NIGHTHAWK_BUILD_LINUX_DESKTOP)
+        find_package(PkgConfig REQUIRED)
+        pkg_check_modules(GTK4 REQUIRED IMPORTED_TARGET gtk4>=4.12)
+        add_executable(nighthawk linux/Desktop.cpp)
+        target_link_libraries(nighthawk PRIVATE PkgConfig::GTK4)
+
+        include(GNUInstallDirs)
+        install(TARGETS nighthawk RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+        install(FILES linux/app.nighthawkpdfreader.Nighthawk.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
+        install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../website/public/favicon-192x192.png"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/192x192/apps"
+            RENAME app.nighthawkpdfreader.Nighthawk.png)
+        install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/nighthawk-pdf-reader" RENAME copyright)
+
+        set(CPACK_GENERATOR "DEB;TGZ")
+        set(CPACK_PACKAGE_NAME "nighthawk-pdf-reader")
+        set(CPACK_PACKAGE_VERSION "1.6.0-preview.2")
+        set(CPACK_PACKAGE_CONTACT "Nighthawk PDF Reader")
+        set(CPACK_PACKAGE_HOMEPAGE_URL "https://www.nighthawkpdfreader.app/linux")
+        set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Local GTK PDF reader with 14 reading modes")
+        set(CPACK_DEBIAN_PACKAGE_VERSION "1.6.0~preview2")
+        set(CPACK_DEBIAN_PACKAGE_SECTION "graphics")
+        set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+        set(CPACK_DEBIAN_PACKAGE_DEPENDS "libgtk-4-1 (>= 4.12), poppler-utils")
+        include(CPack)
+    endif()
     return()
 endif()
 

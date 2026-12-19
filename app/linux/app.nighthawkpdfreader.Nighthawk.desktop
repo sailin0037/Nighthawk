@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nighthawk PDF Reader
+Comment=Read local PDF documents
+Exec=nighthawk %F
+Icon=app.nighthawkpdfreader.Nighthawk
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;
+StartupNotify=true
