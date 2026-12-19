@@ -5,30 +5,12 @@
 // NO STL allocations. All inline / constexpr.
 // ═══════════════════════════════════════════════════════════════════════════════
 #include <d2d1_1.h>
+#include "../render/ColorMath.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
 
 namespace Nighthawk::Math {
-
-// ── Scalar helpers ────────────────────────────────────────────────────────────
-template<typename T>
-[[nodiscard]] constexpr T Clamp(T v, T lo, T hi) noexcept {
-    return v < lo ? lo : (v > hi ? hi : v);
-}
-
-template<typename T>
-[[nodiscard]] constexpr T Lerp(T a, T b, float t) noexcept {
-    return static_cast<T>(a + (b - a) * t);
-}
-
-[[nodiscard]] inline float Lerp(float a, float b, float t) noexcept {
-    return a + (b - a) * t;
-}
-
-[[nodiscard]] constexpr float Saturate(float v) noexcept {
-    return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
-}
 
 // ── D2D1 point helpers ────────────────────────────────────────────────────────
 [[nodiscard]] inline D2D1_POINT_2F LerpPt(D2D1_POINT_2F a, D2D1_POINT_2F b, float t) noexcept {
@@ -38,32 +20,6 @@ template<typename T>
 [[nodiscard]] inline float Distance(D2D1_POINT_2F a, D2D1_POINT_2F b) noexcept {
     float dx = b.x - a.x, dy = b.y - a.y;
     return std::sqrtf(dx * dx + dy * dy);
-}
-
-// ── D2D1_COLOR_F helpers ──────────────────────────────────────────────────────
-[[nodiscard]] inline D2D1_COLOR_F LerpColor(D2D1_COLOR_F a, D2D1_COLOR_F b, float t) noexcept {
-    return {
-        Lerp(a.r, b.r, t),
-        Lerp(a.g, b.g, t),
-        Lerp(a.b, b.b, t),
-        Lerp(a.a, b.a, t)
-    };
-}
-
-[[nodiscard]] inline D2D1_COLOR_F Lerp(D2D1_COLOR_F a, D2D1_COLOR_F b, float t) noexcept {
-    return LerpColor(a, b, t);
-}
-
-[[nodiscard]] inline D2D1_COLOR_F WithAlpha(D2D1_COLOR_F c, float a) noexcept {
-    return { c.r, c.g, c.b, a };
-}
-
-[[nodiscard]] inline float SRGBToLinear(float c) noexcept {
-    return c <= 0.04045f ? c / 12.92f : std::powf((c + 0.055f) / 1.055f, 2.4f);
-}
-
-[[nodiscard]] inline float LinearToSRGB(float c) noexcept {
-    return c <= 0.0031308f ? c * 12.92f : 1.055f * std::powf(c, 1.0f / 2.4f) - 0.055f;
 }
 
 // ── Rect helpers ──────────────────────────────────────────────────────────────

@@ -3,8 +3,8 @@
 // Nighthawk PDF Reader — ReadingMode.hpp
 // Defines the biological reading modes, legacy modes, and the UI color profiles.
 // ═══════════════════════════════════════════════════════════════════════════════
-#include <d2d1_1.h>
 #include <cstdint>
+#include "../render/ColorTypes.hpp"
 
 namespace Nighthawk {
 
@@ -37,19 +37,19 @@ struct BioModeProfile {
     const wchar_t*  description;    // Short subtitle description
 
     // ── Document Colors (page content filtering) ─
-    D2D1_COLOR_F    pageBg;         // Replaces white paper
-    D2D1_COLOR_F    pageText;       // Replaces black text
-    D2D1_COLOR_F    pageHighlight;  // Text selection / search highlight
+    RgbaColor    pageBg;         // Replaces white paper
+    RgbaColor    pageText;       // Replaces black text
+    RgbaColor    pageHighlight;  // Text selection / search highlight
 
     // ── App Chrome Colors ────────────────────────
-    D2D1_COLOR_F    chromeBg;       // Toolbar, titlebar, statusbar background
-    D2D1_COLOR_F    chromeBorder;   // Separator lines, borders
-    D2D1_COLOR_F    chromeText;     // Toolbar icons, labels
-    D2D1_COLOR_F    chromeHover;    // Button hover state
-    D2D1_COLOR_F    chromeActive;   // Toggle-on state
+    RgbaColor    chromeBg;       // Toolbar, titlebar, statusbar background
+    RgbaColor    chromeBorder;   // Separator lines, borders
+    RgbaColor    chromeText;     // Toolbar icons, labels
+    RgbaColor    chromeHover;    // Button hover state
+    RgbaColor    chromeActive;   // Toggle-on state
 
     // ── Viewer Area ──────────────────────────────
-    D2D1_COLOR_F    viewerBg;       // Canvas background around pages
+    RgbaColor    viewerBg;       // Canvas background around pages
 
     // ── Metadata ─────────────────────────────────
     bool            isDark;         // Is this a dark-background mode?
@@ -59,7 +59,7 @@ struct BioModeProfile {
 namespace Profiles {
 
     // Helper to construct colors from hex quickly
-    constexpr D2D1_COLOR_F Hex(uint32_t rgb, float a = 1.0f) {
+    constexpr RgbaColor Hex(uint32_t rgb, float a = 1.0f) {
         return {
             ((rgb >> 16) & 0xFF) / 255.0f,
             ((rgb >> 8) & 0xFF) / 255.0f,

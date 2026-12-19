@@ -6,6 +6,24 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_path(MUPDF_INCLUDE_DIR NAMES mupdf/fitz.h REQUIRED)
+    find_library(MUPDF_LIBRARY NAMES mupdf REQUIRED)
+
+    add_executable(nighthawk-render
+        linux/RenderPage.cpp
+        src/render/ColorFilter.cpp
+    )
+    target_include_directories(nighthawk-render PRIVATE "${MUPDF_INCLUDE_DIR}")
+    target_link_libraries(nighthawk-render PRIVATE "${MUPDF_LIBRARY}")
+    return()
+endif()
+
+if(NOT WIN32)
+    message(FATAL_ERROR "Nighthawk currently builds on Windows and Linux.")
+endif()
+
+
 # ── Static CRT (single exe, no MSVC redist) ───────────────────────────────────
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 

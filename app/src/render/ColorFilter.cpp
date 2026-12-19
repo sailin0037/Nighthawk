@@ -38,8 +38,8 @@ void ColorFilter::FilterBGRA(uint8_t* pixels, int width, int height, int stride,
                 float alpha = a / 255.0f;
                 float invA = (alpha > 0.0f) ? 1.0f / alpha : 0.0f;
 
-                D2D1_COLOR_F in = { (r / 255.0f) * invA, (g / 255.0f) * invA, (b / 255.0f) * invA, alpha };
-                D2D1_COLOR_F out = ApplyBioMode(in, profile, mode);
+                RgbaColor in = { (r / 255.0f) * invA, (g / 255.0f) * invA, (b / 255.0f) * invA, alpha };
+                RgbaColor out = ApplyBioMode(in, profile, mode);
 
                 float out_a = out.a * 255.0f;
                 uint8_t outB = static_cast<uint8_t>(std::clamp(out.b * out_a, 0.0f, 255.0f) + 0.5f);
